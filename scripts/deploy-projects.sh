@@ -32,7 +32,7 @@ python3 "$staging/scripts/init-project-databases.py" --data-dir "$data_dir"
 mkdir -p "$projects/lexicon/files" "$projects/media/storage/files" "$projects/media/storage/tmpfiles" \
          "$projects/patients/files" "$projects/patients-legacy/files"
 
-rsync --recursive --checksum --delay-updates --itemize-changes \
+rsync --recursive --perms --checksum --delay-updates --itemize-changes \
     --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
     --exclude='.*' --exclude='README.md' --exclude='files/' --exclude='storage/' \
     --exclude='/sca-flashcards/tools/' --exclude='/sca-flashcards/Start Browser.cmd' \
