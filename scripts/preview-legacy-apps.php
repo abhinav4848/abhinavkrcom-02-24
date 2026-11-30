@@ -16,9 +16,18 @@ foreach ($parts as $part) {
     }
 }
 
+if ($parts === [''] || $parts === ['index.html']) {
+    return false;
+}
+
 $app = $parts[0];
 if (!in_array($app, ['fuel', 'search', 'lexicon', 'edfed', 'patients', 'patients-legacy',
-                    'media', 'twitter', 'diary', 'learning', 'learning-names'], true)) {
+                    'media', 'twitter', 'diary', 'learning', 'learning-names', 'sca-flashcards'], true)) {
+    http_response_code(404);
+    exit;
+}
+
+if ($app === 'sca-flashcards' && isset($parts[1]) && !in_array($parts[1], ['index.html', 'assets'], true)) {
     http_response_code(404);
     exit;
 }

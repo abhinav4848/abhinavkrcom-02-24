@@ -35,6 +35,7 @@ mkdir -p "$projects/lexicon/files" "$projects/media/storage/files" "$projects/me
 rsync --recursive --checksum --delay-updates --itemize-changes \
     --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
     --exclude='.*' --exclude='README.md' --exclude='files/' --exclude='storage/' \
+    --exclude='/sca-flashcards/tools/' --exclude='/sca-flashcards/Start Browser.cmd' \
     "$staging/apps/" "$projects/"
 REMOTE
 

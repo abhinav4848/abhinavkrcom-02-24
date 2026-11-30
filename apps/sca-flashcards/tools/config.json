@@ -1,0 +1,884 @@
+{
+  "sections": [
+    "Data Gathering",
+    "Differentials",
+    "Explanations",
+    "Management"
+  ],
+  "concepts": {
+    "heart failure": [
+      "heart failure"
+    ],
+    "breathlessness": [
+      "sob",
+      "shortness of breath",
+      "breathlessness"
+    ],
+    "chest pain": [
+      "chest pain"
+    ],
+    "angina": [
+      "angina"
+    ],
+    "myocardial infarction": [
+      "heart attack",
+      "mi",
+      "stemi",
+      "nstemi",
+      "myocardial infarction"
+    ],
+    "atrial fibrillation": [
+      "atrial fibrillation",
+      "af",
+      "cha2ds2vasc",
+      "orbit"
+    ],
+    "hypertension": [
+      "hypertension",
+      "raised bp",
+      "raised blood pressure",
+      "pre-eclampsia"
+    ],
+    "lipids": [
+      "cholesterol",
+      "statins",
+      "statin",
+      "cardiovascular risk",
+      "cardiovascular disease risk",
+      "primary prevention",
+      "secondary prevention"
+    ],
+    "vascular disease": [
+      "peripheral vascular",
+      "peripheral arterial",
+      "intermittent claudication",
+      "limb ischaemia",
+      "varicose veins",
+      "aortic aneurysm"
+    ],
+    "venous thromboembolism": [
+      "dvt",
+      "deep vein thrombosis",
+      "swollen calf",
+      "pulmonary embolism"
+    ],
+    "asthma": [
+      "asthma",
+      "wheeze"
+    ],
+    "copd": [
+      "copd",
+      "cor pulmonale"
+    ],
+    "cough": [
+      "cough",
+      "haemoptysis"
+    ],
+    "diabetes": [
+      "diabetes",
+      "diabetic",
+      "hba1c",
+      "dka",
+      "ketoacidosis",
+      "hypoglycaemia"
+    ],
+    "thyroid": [
+      "thyroid",
+      "heat intolerance"
+    ],
+    "headache": [
+      "headache",
+      "migraine",
+      "temporal arteritis"
+    ],
+    "seizure": [
+      "seizure",
+      "seizures",
+      "epilepsy"
+    ],
+    "stroke": [
+      "stroke",
+      "tia"
+    ],
+    "memory": [
+      "memory",
+      "dementia",
+      "delirium",
+      "confusion"
+    ],
+    "depression": [
+      "depression",
+      "low mood",
+      "antidepressants",
+      "ssris"
+    ],
+    "anxiety": [
+      "anxiety",
+      "gad",
+      "ocd"
+    ],
+    "dyspepsia": [
+      "dyspepsia",
+      "gord",
+      "peptic ulcer",
+      "helicobacter"
+    ],
+    "bowel": [
+      "ibs",
+      "ibd",
+      "coeliac",
+      "diarrhoea",
+      "loose stool",
+      "constipation",
+      "laxatives",
+      "rectal bleeding",
+      "pr bleeding"
+    ],
+    "liver": [
+      "liver",
+      "lft",
+      "lfts",
+      "jaundice",
+      "hepatitis",
+      "cirrhosis",
+      "nafld"
+    ],
+    "kidney": [
+      "kidney",
+      "renal",
+      "aki",
+      "ckd",
+      "gfr",
+      "glomerulonephritis"
+    ],
+    "urinary": [
+      "uti",
+      "dysuria",
+      "luts",
+      "nocturia",
+      "polyuria",
+      "urinary",
+      "prostat",
+      "haematuria",
+      "psa"
+    ],
+    "enuresis": [
+      "enuresis",
+      "desmopressin"
+    ],
+    "contraception": [
+      "contraception",
+      "ocp",
+      "coc",
+      "pop",
+      "pill rules"
+    ],
+    "menopause": [
+      "menopause",
+      "hrt"
+    ],
+    "periods": [
+      "periods",
+      "menorrhagia",
+      "dysmenorr",
+      "amenorr",
+      "oligomenorr",
+      "fibroids",
+      "endometriosis",
+      "pcos",
+      "intermenstrual",
+      "post-coital"
+    ],
+    "pregnancy": [
+      "pregnancy",
+      "antenatal",
+      "folic acid",
+      "top request",
+      "gestational",
+      "pre-eclampsia"
+    ],
+    "anaemia": [
+      "anaemia",
+      "b12",
+      "folate",
+      "thalassaemia",
+      "sickle cell"
+    ],
+    "back pain": [
+      "back pain",
+      "radiculopathy"
+    ],
+    "arthritis": [
+      "arthritis",
+      "joint pain",
+      "joint swelling",
+      "joint stiffness",
+      "joint redness"
+    ],
+    "eczema": [
+      "eczema"
+    ],
+    "acne": [
+      "acne"
+    ],
+    "psoriasis": [
+      "psoriasis"
+    ],
+    "skin lesions": [
+      "mole",
+      "melanoma",
+      "skin cancer",
+      "keratosis"
+    ],
+    "vertigo": [
+      "vertigo",
+      "dizziness",
+      "bppv"
+    ],
+    "ear": [
+      "ear pain",
+      "otitis",
+      "hearing loss",
+      "tinnitus",
+      "cholesteatoma"
+    ],
+    "throat": [
+      "sore throat",
+      "tonsillitis",
+      "laryngitis"
+    ],
+    "eye": [
+      "eye",
+      "vision",
+      "visual acuity",
+      "cataract",
+      "glaucoma",
+      "conjunctivitis",
+      "uveitis",
+      "retinopathy",
+      "macular",
+      "squint",
+      "blepharitis",
+      "astigmatism"
+    ],
+    "allergy": [
+      "allergy",
+      "allergic",
+      "anaphylaxis",
+      "hay fever"
+    ],
+    "smoking": [
+      "smoking"
+    ],
+    "alcohol": [
+      "alcohol"
+    ],
+    "breast": [
+      "breast"
+    ],
+    "child development": [
+      "development",
+      "milestones",
+      "autism",
+      "adhd"
+    ]
+  },
+  "systems": {
+    "Cardiovascular": [
+      "heart",
+      "cardiac",
+      "angina",
+      "infarction",
+      "palpitations",
+      "fibrillation",
+      "af",
+      "cha2ds2vasc",
+      "orbit",
+      "hypertension",
+      "raised bp",
+      "blood pressure",
+      "cholesterol",
+      "cardiovascular",
+      "claudication",
+      "vascular",
+      "arterial",
+      "ischaemia",
+      "varicose",
+      "dvt",
+      "thrombosis",
+      "aortic",
+      "statin",
+      "beta blocker",
+      "calcium channel",
+      "ace inhibitor",
+      "murmur",
+      "life support",
+      "chest pain",
+      "syncope",
+      "leg oedema"
+    ],
+    "Respiratory": [
+      "sob",
+      "breath",
+      "wheeze",
+      "asthma",
+      "copd",
+      "cough",
+      "haemoptysis",
+      "pulmonary",
+      "lung",
+      "pneumo",
+      "pleural",
+      "bronch",
+      "lrti",
+      "urti",
+      "tuberculosis",
+      "smoking",
+      "clubbing",
+      "cor pulmonale"
+    ],
+    "Endocrine & metabolic": [
+      "diabet",
+      "hba1c",
+      "hypoglycaemia",
+      "thyroid",
+      "dka",
+      "ketoacidosis",
+      "addison",
+      "cushing",
+      "conn",
+      "weight",
+      "obesity",
+      "heat intolerance",
+      "thirst",
+      "tatt",
+      "tiredness",
+      "gynaecomastia"
+    ],
+    "Gastroenterology": [
+      "abdominal",
+      "dyspepsia",
+      "gord",
+      "helicobacter",
+      "peptic",
+      "gallstone",
+      "pancrea",
+      "jaundice",
+      "liver",
+      "cirrhosis",
+      "nafld",
+      "lft",
+      "ibs",
+      "ibd",
+      "coeliac",
+      "hernia",
+      "stool",
+      "diarrhoea",
+      "constipation",
+      "anal symptoms",
+      "pr bleeding",
+      "rectal",
+      "vomiting",
+      "haematemesis",
+      "mouth ulcer",
+      "quadrant",
+      "epigastric",
+      "suprapubic",
+      "flank pain",
+      "bowel",
+      "laxatives",
+      "hepatitis",
+      "gi cancer"
+    ],
+    "Neurology": [
+      "headache",
+      "migraine",
+      "stroke",
+      "tia",
+      "arteritis",
+      "epilep",
+      "seizure",
+      "parkinson",
+      "sclerosis",
+      "neurone",
+      "neuron",
+      "myasthenia",
+      "intracranial",
+      "meningitis",
+      "tremor",
+      "weakness",
+      "paraesthesia",
+      "paresthesia",
+      "numbness",
+      "cerebellar",
+      "facial nerve",
+      "gcs",
+      "head injury",
+      "haemorrhage",
+      "subdural",
+      "neuropathic",
+      "muscle power"
+    ],
+    "Mental health": [
+      "depression",
+      "mood",
+      "anxiety",
+      "gad",
+      "ocd",
+      "schizophrenia",
+      "psychosis",
+      "eating disorder",
+      "dementia",
+      "memory",
+      "delirium",
+      "confusion",
+      "counselling",
+      "cbt",
+      "insomnia",
+      "ssri",
+      "antidepressant",
+      "substance",
+      "alcohol",
+      "domestic violence"
+    ],
+    "Dermatology": [
+      "rash",
+      "acne",
+      "itch",
+      "eczema",
+      "mole",
+      "psoriasis",
+      "keratosis",
+      "melanoma",
+      "skin cancer",
+      "cellulitis",
+      "impetigo",
+      "ulcers"
+    ],
+    "Women’s health": [
+      "menorr",
+      "amenorr",
+      "dysmenorr",
+      "periods",
+      "fibroid",
+      "endometriosis",
+      "pcos",
+      "menopause",
+      "hrt",
+      "contraception",
+      "ocp",
+      "coc",
+      "pop rules",
+      "vaginal",
+      "vulval",
+      "dyspareunia",
+      "pelvic",
+      "pregnan",
+      "antenatal",
+      "folic",
+      "gestational",
+      "pre-eclamp",
+      "infertility",
+      "top request",
+      "breast",
+      "cervical",
+      "post-coital",
+      "intermenstrual"
+    ],
+    "Renal & urology": [
+      "kidney",
+      "renal",
+      "aki",
+      "ckd",
+      "gfr",
+      "glomerulo",
+      "uti",
+      "luts",
+      "dysuria",
+      "testicular",
+      "prostat",
+      "epididym",
+      "psa",
+      "urinary",
+      "enuresis",
+      "desmopressin",
+      "nocturia",
+      "polyuria",
+      "haematuria",
+      "scrotal",
+      "erectile"
+    ],
+    "Musculoskeletal": [
+      "joint",
+      "arthritis",
+      "back pain",
+      "whiplash",
+      "shoulder",
+      "rotator",
+      "elbow",
+      "carpal",
+      "osgood",
+      "chondromalacia",
+      "plantar",
+      "osteoporosis",
+      "gout",
+      "radiculopathy",
+      "knee",
+      "ankle",
+      "foot injury",
+      "limp",
+      "neck pain",
+      "hand - finger",
+      "sle"
+    ],
+    "ENT & eyes": [
+      "eye",
+      "vision",
+      "visual",
+      "astigmat",
+      "cataract",
+      "macular",
+      "glaucoma",
+      "retinopathy",
+      "uveitis",
+      "conjunctiv",
+      "squint",
+      "blepharitis",
+      "horner",
+      "ear pain",
+      "hearing",
+      "otitis",
+      "tinnitus",
+      "vertigo",
+      "dizziness",
+      "bppv",
+      "cholesteatoma",
+      "epistaxis",
+      "nasal",
+      "rhinitis",
+      "hay fever",
+      "tonsil",
+      "laryng",
+      "sore throat",
+      "sinusitis",
+      "stridor",
+      "ent cancer",
+      "snoring"
+    ],
+    "Blood & cancer": [
+      "anaemia",
+      "sickle",
+      "thalassaemia",
+      "leukaemia",
+      "lymphoma",
+      "myeloma",
+      "bruising",
+      "petechiae",
+      "prolonged bleeding",
+      "b12",
+      "folate",
+      "cancer",
+      "lymphadenopathy"
+    ],
+    "Children & genetics": [
+      "child",
+      "neonatal",
+      "development",
+      "milestones",
+      "immunisation",
+      "autism",
+      "adhd",
+      "chromosom",
+      "inheritance",
+      "genetic",
+      "school exclusion",
+      "failure to thrive",
+      "congenital",
+      "enuresis",
+      "squint",
+      "scarlet",
+      "chickenpox"
+    ]
+  },
+  "search": {
+    "aliases": [
+      [
+        "heart failure",
+        "hf"
+      ],
+      [
+        "shortness of breath",
+        "sob",
+        "breathlessness",
+        "dyspnoea",
+        "dyspnea"
+      ],
+      [
+        "myocardial infarction",
+        "heart attack",
+        "mi"
+      ],
+      [
+        "atrial fibrillation",
+        "af"
+      ],
+      [
+        "hypertension",
+        "raised bp",
+        "raised blood pressure",
+        "high blood pressure"
+      ],
+      [
+        "deep vein thrombosis",
+        "dvt"
+      ],
+      [
+        "pulmonary embolism",
+        "pe"
+      ],
+      [
+        "chronic obstructive pulmonary disease",
+        "copd"
+      ],
+      [
+        "chronic kidney disease",
+        "ckd"
+      ],
+      [
+        "acute kidney injury",
+        "aki"
+      ],
+      [
+        "diabetic ketoacidosis",
+        "dka"
+      ],
+      [
+        "transient ischaemic attack",
+        "tia"
+      ],
+      [
+        "gastro oesophageal reflux disease",
+        "gord",
+        "gastroesophageal reflux disease"
+      ],
+      [
+        "irritable bowel syndrome",
+        "ibs"
+      ],
+      [
+        "inflammatory bowel disease",
+        "ibd"
+      ],
+      [
+        "tired all the time",
+        "tatt",
+        "tiredness"
+      ],
+      [
+        "paraesthesia",
+        "paresthesia",
+        "numbness"
+      ],
+      [
+        "rectal bleeding",
+        "pr bleeding"
+      ],
+      [
+        "haemoglobin a1c",
+        "hba1c"
+      ],
+      [
+        "paracetamol",
+        "acetaminophen"
+      ],
+      [
+        "adrenaline",
+        "epinephrine"
+      ],
+      [
+        "furosemide",
+        "frusemide"
+      ],
+      [
+        "egfr",
+        "gfr",
+        "estimated glomerular filtration rate",
+        "glomerular filtration rate"
+      ]
+    ],
+    "titleScore": 25,
+    "collectionScore": 8,
+    "bodyScore": 1,
+    "phraseBonus": 50,
+    "snippetLength": 185,
+    "snippetContext": 55
+  },
+  "related": {
+    "connections": {
+      "heart failure": [
+        "breathlessness",
+        "chest pain",
+        "angina",
+        "myocardial infarction",
+        "atrial fibrillation",
+        "hypertension"
+      ],
+      "breathlessness": [
+        "heart failure",
+        "asthma",
+        "copd",
+        "venous thromboembolism",
+        "cough",
+        "anaemia"
+      ],
+      "chest pain": [
+        "angina",
+        "myocardial infarction",
+        "heart failure",
+        "venous thromboembolism",
+        "dyspepsia"
+      ],
+      "angina": [
+        "chest pain",
+        "myocardial infarction",
+        "lipids",
+        "heart failure"
+      ],
+      "myocardial infarction": [
+        "chest pain",
+        "angina",
+        "lipids",
+        "heart failure"
+      ],
+      "atrial fibrillation": [
+        "stroke",
+        "heart failure",
+        "chest pain",
+        "thyroid"
+      ],
+      "hypertension": [
+        "lipids",
+        "kidney",
+        "heart failure",
+        "stroke"
+      ],
+      "diabetes": [
+        "kidney",
+        "lipids",
+        "hypertension",
+        "eye"
+      ],
+      "asthma": [
+        "breathlessness",
+        "cough",
+        "copd",
+        "allergy"
+      ],
+      "copd": [
+        "breathlessness",
+        "cough",
+        "asthma",
+        "smoking"
+      ],
+      "headache": [
+        "stroke",
+        "eye"
+      ],
+      "pregnancy": [
+        "contraception",
+        "periods",
+        "diabetes"
+      ],
+      "depression": [
+        "anxiety",
+        "memory",
+        "alcohol"
+      ],
+      "kidney": [
+        "urinary",
+        "hypertension",
+        "diabetes"
+      ],
+      "anaemia": [
+        "bowel",
+        "periods"
+      ],
+      "dyspepsia": [
+        "chest pain",
+        "bowel",
+        "liver"
+      ],
+      "ear": [
+        "vertigo",
+        "throat"
+      ],
+      "eczema": [
+        "allergy",
+        "psoriasis",
+        "skin lesions"
+      ],
+      "contraception": [
+        "pregnancy",
+        "periods",
+        "menopause"
+      ]
+    },
+    "titleStopWords": [
+      "a",
+      "b",
+      "c",
+      "the",
+      "in",
+      "of",
+      "and",
+      "or",
+      "for",
+      "to",
+      "with",
+      "without",
+      "management",
+      "presentation",
+      "diagnosis",
+      "treatment",
+      "initial",
+      "further",
+      "some",
+      "side",
+      "effects",
+      "causes",
+      "features",
+      "investigations",
+      "suspected",
+      "long",
+      "term",
+      "types",
+      "age",
+      "request",
+      "new",
+      "review",
+      "medication",
+      "general",
+      "acute",
+      "chronic"
+    ],
+    "sameLimit": 12,
+    "connectedLimit": 8,
+    "perTopicLimit": 3
+  },
+  "display": {
+    "pageSize": 40,
+    "imagePadding": 18,
+    "minimumImageWidth": 160,
+    "zoomStep": 1.3,
+    "minimumZoom": 0.2,
+    "maximumZoom": 3,
+    "cropRatio": 0.86,
+    "cropTextMargin": 16,
+    "defaultImageWidth": 1050,
+    "defaultImageHeight": 1500
+  },
+  "ocr": {
+    "footerTopRatio": 0.9,
+    "logoRightRatio": 0.2
+  }
+}

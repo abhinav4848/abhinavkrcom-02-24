@@ -1,6 +1,6 @@
-# Legacy PHP projects
+# Personal projects
 
-These copies use PHP 8.4 with PDO SQLite. Smart Search's importer also uses PHP's DOM extension. Preview the apps locally with the included router. Projects and the homepage publish through separate GitHub Actions workflows.
+The PHP projects use PHP 8.4 with PDO SQLite. Smart Search's importer also uses PHP's DOM extension. SCA Flashcards is a static app with bundled images and search data. Preview the apps locally with the included router. Projects and the homepage publish through separate GitHub Actions workflows.
 
 ## Fresh installation
 
@@ -26,6 +26,8 @@ php -S 127.0.0.1:8001 -t apps scripts/preview-legacy-apps.php
 
 Open <http://127.0.0.1:8001/fuel/> to start. Other routes include `/search/`, `/lexicon/`, `/edfed/`, `/patients/`, `/patients-legacy/`, `/media/`, `/twitter/`, `/diary/`, `/learning/210-mini-signup.php`, and `/learning-names/`.
 
+SCA Flashcards is available at `/sca-flashcards/` through this router. You can also open `apps/sca-flashcards/index.html` directly from disk.
+
 Keep these previews on loopback. The original projects include old authentication, file upload and session code and would need a separate review before being exposed on a public server.
 
 ## Configuration and data
@@ -47,3 +49,11 @@ The **Publish personal projects** workflow updates the existing password-protect
 On a new host, set up the protected projects folder first and set Apache's `LEGACY_PROJECT_DATA` environment variable to the absolute path of your private `projects-data` directory. Then run the workflow. To move existing records or attachments to a new host, restore them separately from private backups.
 
 In Smart Search, use **Export engines** to download the engine settings and **Import engines** to restore them. The import accepts older exports too and skips matching engine identifiers.
+
+## SCA Flashcards
+
+The homepage and Projects list link to `/projects/sca-flashcards/` on the host. It uses the Projects browser login. Its `index.html` and `assets/` are ready to publish. The workflow runs `node apps/sca-flashcards/tools/verify.cjs` before deploying to check the card catalogue, images, search, viewer, and saved preferences.
+
+Saved cards and theme preferences use browser storage and are specific to the browser and device. The app's bundled card content is shared through deployment. Its build tools, OCR source, and Windows launcher stay in GitHub and the local checkout. The deployment copies the runtime page and assets.
+
+For search synonyms, edit `apps/sca-flashcards/tools/config.json`. The maintenance and rebuild instructions are in `apps/sca-flashcards/tools/README.txt`. Rebuilding the full index requires the original card folders described there. The supplied index works with the bundled images.

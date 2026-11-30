@@ -27,6 +27,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify SCA Flashcards and bundled images
+        run: node apps/sca-flashcards/tools/verify.cjs
       - name: Verify fresh installation and PHP syntax
         run: |
           python3 scripts/init-project-databases.py --data-dir "$RUNNER_TEMP/project-install-check"
