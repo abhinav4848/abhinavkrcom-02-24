@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
-const apps = path.join(root, 'apps');
+const apps = path.join(root, 'public_html/projects');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const hrefs = html => [...html.matchAll(/\bhref=["']([^"']+)["']/g)].map(match => match[1]);
 const origin = 'https://abhinavkr.com';
@@ -27,8 +27,8 @@ function localPage(url) {
     return filename;
 }
 
-const indexed = hrefs(read('apps/index.html')).map(href => projectUrl(href, origin + '/projects/')).filter(Boolean);
-const home = hrefs(read('homepage/index.htm')).map(href => projectUrl(href, origin + '/')).filter(Boolean);
+const indexed = hrefs(read('public_html/projects/index.html')).map(href => projectUrl(href, origin + '/projects/')).filter(Boolean);
+const home = hrefs(read('public_html/homepage/index.htm')).map(href => projectUrl(href, origin + '/')).filter(Boolean);
 const indexedApps = new Set(indexed.map(url => url.pathname.split('/')[2]));
 for (const url of [...indexed, ...home]) {
     const filename = localPage(url);
@@ -45,7 +45,7 @@ for (const url of [...indexed, ...home]) {
 const datasets = {};
 for (const source of ['nhs', 'pcds']) {
     const filename = `url_list/${source}_conditions.json`;
-    const data = JSON.parse(read('apps/gpleaflets/' + filename));
+    const data = JSON.parse(read('public_html/projects/gpleaflets/' + filename));
     assert(data.length > 0);
     for (const item of data) {
         assert.equal(typeof item.name, 'string');
@@ -82,7 +82,7 @@ async function checkLeaflets(query, filename, fail = false) {
         navigator: { clipboard: { writeText: async text => copied.push(text) } },
         alert: message => { throw new Error(message); }, setTimeout: fn => fn(),
     });
-    vm.runInContext(read('apps/gpleaflets/app/script.js'), context);
+    vm.runInContext(read('public_html/projects/gpleaflets/app/script.js'), context);
     await new Promise(setImmediate);
     if (fail) {
         assert.match(element('status').textContent, /could not be loaded/);

@@ -1,11 +1,12 @@
-# Local editor and operating-system files
+# Editor and operating system files
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 Desktop.ini
+__pycache__/
 
-# Local credentials and connection settings
+# Credentials and live configuration
 .env
 .env.*
 !.env.example
@@ -14,11 +15,21 @@ Desktop.ini
 .ftpconfig
 .ftp-sync.json
 
-# Local backups and deployment output
+# Private local content and generated output
+/local-only/
+/projects-data/
+/public_html/wordpress/
+/public_html/.well-known/
+/public_html/cgi-bin/
+/public_html/projects/.htaccess
+/public_html/projects/**/files/
+/public_html/projects/**/storage/
+**/error_log
+**/debug.log
 backups/
 *.zip
 *.sql
-!/schemas/*.sql
+!/database-schemas/*.sql
 *.sql.gz
 *.sqlite
 *.sqlite-*
@@ -26,8 +37,3 @@ backups/
 *.sqlite3-*
 *.db
 *.db-*
-/private-data/
-/apps/**/files/
-/apps/**/storage/
-__pycache__/
-.deploy/

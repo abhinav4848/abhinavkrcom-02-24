@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run your website</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182b3e;
+      --muted: #42576a;
+      --page: #f5f8fb;
+      --paper: #fff;
+      --line: #d8e3ec;
+      --blue: #1e5182;
+      --blue-soft: #eaf3fc;
+      --green: #185c49;
+      --green-soft: #e8f5ef;
+      --amber: #705326;
+      --amber-soft: #fbf3e2;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+      line-height: 1.6;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(1100px, 100% - 2.5rem); margin: 0 auto; padding: 3rem 0 4rem; }
+    h1, h2, h3 { line-height: 1.23; font-weight: 650; margin: 0; }
+    h1 { font-size: clamp(2.15rem, 5vw, 3.55rem); }
+    h2 { font-size: clamp(1.55rem, 4vw, 2.15rem); margin-bottom: .75rem; }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; }
+    p { margin: .6rem 0 1rem; max-width: 79ch; }
+    a { color: var(--blue); text-underline-offset: .17em; }
+    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    nav { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; margin: 1.3rem 0 2rem; }
+    nav a { font-size: .92rem; }
+    section, figure { margin: 1.4rem 0 0; padding: clamp(1rem, 3vw, 2rem); background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; }
+    figure { margin-bottom: 1.6rem; }
+    figcaption { margin-bottom: 1rem; font-size: 1.13rem; font-weight: 650; }
+    .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1.22fr; align-items: stretch; }
+    .node { padding: .85rem; border-radius: .65rem; background: var(--blue-soft); min-width: 0; }
+    .node.server { background: var(--green-soft); }
+    .node strong, .node small { display: block; }
+    .node strong { color: var(--blue); margin-bottom: .35rem; }
+    .node.server strong { color: var(--green); }
+    .node small { font-size: .88rem; }
+    .arrow { display: grid; align-content: center; justify-items: center; min-width: 3.35rem; padding: .25rem; color: var(--blue); }
+    .arrow span { font-size: 1.45rem; line-height: 1; }
+    .arrow small { font-size: .75rem; white-space: nowrap; }
+    .private { padding: .8rem 1rem; background: var(--amber-soft); border-radius: .6rem; color: var(--amber); margin-top: .8rem; }
+    .private strong { display: block; }
+    .private p { margin: .25rem 0 0; max-width: none; font-size: .92rem; }
+    table { width: 100%; border-collapse: collapse; margin: .75rem 0; table-layout: fixed; }
+    th, td { text-align: left; vertical-align: top; overflow-wrap: anywhere; padding: .7rem .6rem; border-bottom: 1px solid var(--line); }
+    th { background: var(--blue-soft); }
+    td:first-child { width: 40%; }
+    code { font-family: Consolas, "Courier New", monospace; font-size: .94em; overflow-wrap: anywhere; }
+    pre { padding: .8rem 1rem; background: var(--blue-soft); border-radius: .5rem; overflow-x: auto; margin: .7rem 0; }
+    pre code { overflow-wrap: normal; }
+    ul, ol { padding-left: 1.45rem; margin: .55rem 0 1rem; }
+    li { margin-bottom: .4rem; }
+    .hint { color: var(--muted); font-size: .92rem; }
+    .source { font-size: .88rem; }
+    @media (max-width: 720px) {
+      main { width: calc(100% - 1.5rem); padding-top: 1.5rem; }
+      .flow { grid-template-columns: 1fr; }
+      .arrow { grid-auto-flow: column; align-items: center; justify-content: start; padding: .35rem .8rem; gap: .5rem; }
+      .arrow span { transform: rotate(90deg); }
+      th, td { padding: .55rem .4rem; font-size: .9rem; }
+    }
+    @media print {
+      :root { background: #fff; }
+      main { width: 100%; padding: 0; }
+      nav { display: none; }
+      section, figure { padding: 1rem 0; border: 0; border-radius: 0; }
+      figure, pre, tr { break-inside: avoid; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Run your website</h1>
+    <p>A Windows-to-BigRock guide for the homepage and your personal projects.</p>
+    <nav aria-label="Guide contents">
+      <a href="#folders">Where files live</a>
+      <a href="#edit">Make a change</a>
+      <a href="#publish">Publish and check</a>
+      <a href="#server">Open the server</a>
+      <a href="#logins">Logins and recovery</a>
+      <a href="#data">Data and cleanup</a>
+    </nav>
+  </header>
+
+  <figure>
+    <figcaption>How an edit gets to BigRock</figcaption>
+    <div class="flow">
+      <div class="node">
+        <strong>Your computer</strong>
+        <small>Edit <code>public_html/homepage/</code> or <code>public_html/projects/</code>. A commit saves a version.</small>
+      </div>
+      <div class="arrow"><span aria-hidden="true">→</span><small>Push</small></div>
+      <div class="node">
+        <strong>GitHub</strong>
+        <small><code>main</code> holds the versions you push and their history.</small>
+      </div>
+      <div class="arrow"><span aria-hidden="true">→</span><small>Starts</small></div>
+      <div class="node">
+        <strong>GitHub Actions</strong>
+        <small>The workflow checks the files. The script sends the right ones.</small>
+      </div>
+      <div class="arrow"><span aria-hidden="true">→</span><small>SSH</small></div>
+      <div class="node server">
+        <strong>BigRock</strong>
+        <small>Homepage → <code>public_html/homepage/</code><br>Apps → <code>public_html/projects/</code></small>
+      </div>
+    </div>
+    <div class="private">
+      <strong>App data stays with the server</strong>
+      <p>When you save a record, the app writes to its SQLite file in <code>projects-data/databases/</code>. When you save a video, the file goes into Media’s <code>storage/files/</code>. Deploying code preserves both.</p>
+    </div>
+  </figure>
+
+  <section id="folders">
+    <h2>Where the files live</h2>
+    <p>Your working folder is <code>E:\Documents\ChatGPT\Programming\abhinavkr.com</code>. <code>D:\abhinavkr.com</code> is the older copy. Make new website edits in the working folder.</p>
+    <table>
+      <thead><tr><th scope="col">Where you edit</th><th scope="col">Where it runs or is used</th></tr></thead>
+      <tbody>
+        <tr><td><code>public_html/homepage/index.htm</code></td><td><code>/home1/sa1792ca/public_html/homepage/index.htm</code>. Root .htaccess routing serves this when you open the homepage.</td></tr>
+        <tr><td><code>public_html/homepage/css/</code> and <code>public_html/homepage/image/</code></td><td><code>public_html/homepage/css/</code> and <code>public_html/homepage/image/</code>. The homepage loads these using relative paths.</td></tr>
+        <tr><td><code>public_html/projects/media/edit_multi.php</code></td><td><code>public_html/projects/media/edit_multi.php</code>. The other app folders follow the same pattern.</td></tr>
+        <tr><td><code>public_html/projects/bookmarks/</code></td><td><code>public_html/projects/bookmarks/</code>. Its private data is <code>projects-data/databases/bookmarks.sqlite</code>.</td></tr>
+        <tr><td><code>.github/workflows/*.yml</code></td><td>GitHub Actions reads these to decide when to run, what to check, and which publishing script to call.</td></tr>
+        <tr><td><code>scripts/deploy-*.sh</code></td><td>The temporary Linux computer used by GitHub Actions runs these shell scripts. They specify which files to upload and where.</td></tr>
+        <tr><td><code>database-schemas/*.sql</code></td><td>The database initializer uses these table definitions to create missing SQLite databases. The SQL files describe the tables. The saved records are in the SQLite files.</td></tr>
+      </tbody>
+    </table>
+    <p>Root .htaccess routing serves the homepage folder at the main address and the WordPress folders at their original blog paths. Media uses <code>/projects/media/</code>. The public domain’s routing is managed separately from deployment. The public website is now at https://abhinavkr.com/. The BigRock temporary URL remains available for hosting checks.</p>
+    <p class="source"><a href="http://sh00003.bigrock.tempwebhost.net/~sa1792ca/">BigRock homepage</a> · <a href="http://sh00003.bigrock.tempwebhost.net/~sa1792ca/projects/media/">BigRock Media</a> · <a href="https://abhinavkr.com/">Public domain</a></p>
+  </section>
+
+  <section id="edit">
+    <h2>Make your first change</h2>
+    <h3>In your browser</h3>
+    <ol>
+      <li>Sign into GitHub as <code>abhinav4848</code> and open the website repository. Check that the branch selector says <code>main</code>.</li>
+      <li>Open <code>public_html/homepage/index.htm</code>, click the pencil, and edit something small. For layout or colours, open <code>public_html/homepage/css/style.css</code> instead.</li>
+      <li>Click <strong>Commit changes</strong>, write a short description, and commit to <code>main</code> if offered. If you use a separate branch, the change publishes after you merge it into <code>main</code>.</li>
+      <li>Open <strong>Actions</strong> to see the publishing run. Before editing on your computer again, pull the repository so your copy includes the browser edit.</li>
+    </ol>
+    <p class="source"><a href="https://github.com/abhinav4848/abhinavkrcom-02-24">Website repository</a></p>
+    <h3>On your computer</h3>
+    <p>In GitHub Desktop, sign into GitHub and choose <strong>File → Add Local Repository</strong>. Select your working folder. Use <strong>Fetch origin</strong> and then <strong>Pull origin</strong> if it appears. Edit a file, review it in <strong>Changes</strong>, commit to <code>main</code>, and click <strong>Push origin</strong>. Pull brings GitHub changes down. Push sends your commits up.</p>
+    <p class="source"><a href="https://docs.github.com/en/desktop/making-changes-in-a-branch/pushing-changes-to-github-from-github-desktop">GitHub Desktop push instructions</a> · <a href="https://docs.github.com/en/desktop/working-with-your-remote-repository-on-github-or-github-enterprise/syncing-your-branch-in-github-desktop">GitHub Desktop sync instructions</a></p>
+    <p>The same workflow in PowerShell, starting with a clean working copy and changing only the homepage HTML:</p>
+    <pre><code>Set-Location 'E:\Documents\ChatGPT\Programming\abhinavkr.com'
+git status
+git pull --ff-only origin main</code></pre>
+    <p>Edit and save <code>public_html/homepage/index.htm</code> in your editor. Then run:</p>
+    <pre><code>git diff -- public_html/homepage/index.htm
+git add -- public_html/homepage/index.htm
+git diff --cached
+git commit -m "Update homepage text"
+git push origin main</code></pre>
+    <p>If you change a different file, give <code>git add</code> that file’s path. On a new computer, sign into GitHub, clone the website repository, and restore your private files from backup. A fresh clone brings down the versioned code and its history.</p>
+    <pre><code>git clone https://github.com/abhinav4848/abhinavkrcom-02-24.git abhinavkr.com</code></pre>
+  </section>
+
+  <section id="publish">
+    <h2>Publish and check what happened</h2>
+    <ol>
+      <li><strong>Publish homepage</strong> runs when a push to <code>main</code> changes <code>public_html/homepage/</code> or its deployment tools. It runs the timestamp tests, writes the update date into the copy of the HTML being uploaded, and transfers the CSS and images before <code>index.htm</code>.</li>
+      <li><strong>Publish personal projects</strong> runs for app, schema, or project-deployment changes. It checks PHP syntax and tests creating fresh databases. On BigRock it creates missing databases and copies the committed app code to <code>projects/</code>.</li>
+      <li>Both use SSH to send files to BigRock. The server serves the uploaded files. The local public_html tree follows the same layout. WordPress, uploaded files, private databases, and local-only credentials are ignored by Git. You make code edits in GitHub or your working folder, and Actions applies them during the next deployment.</li>
+    </ol>
+    <p>In <strong>Actions</strong>, open the run for your commit. A green publishing job means it finished. If it’s red, open the failed step to see whether the checks or the transfer failed. If the job says <strong>Skipped</strong>, check the branch and the <code>HOMEPAGE_AUTO_DEPLOY</code> setting. After a successful run, reload the relevant BigRock page and test the changed feature.</p>
+    <p>To run the homepage workflow yourself, choose <strong>Actions → Publish homepage → Run workflow</strong> and select <code>main</code>. Leave <strong>dry_run</strong> checked to preview the transfers. Uncheck it to publish. The projects workflow can also be run from <strong>Actions</strong> on <code>main</code> with auto-deploy enabled and publishes immediately.</p>
+    <p>Setting <code>HOMEPAGE_AUTO_DEPLOY</code> to <code>false</code> pauses both push-triggered uploads and skips the projects publishing job when run manually. The homepage can still be run manually. To undo an already published code change, make and push a revert commit. This rolls back the code change and keeps the history.</p>
+    <p class="source"><a href="https://github.com/abhinav4848/abhinavkrcom-02-24/actions">Website Actions runs</a> · <a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow">GitHub’s manual workflow instructions</a></p>
+  </section>
+
+  <section id="server">
+    <h2>Open the BigRock server yourself</h2>
+    <h3>Use cPanel to browse files</h3>
+    <p>Sign into your BigRock account, open the Linux hosting package, and launch <strong>cPanel</strong> for <code>sa1792ca</code>. Open <strong>File Manager</strong>, then <strong>Settings</strong>, and enable <strong>Show Hidden Files (dotfiles)</strong>. Open <code>public_html</code> for the homepage, then <code>projects</code> for the apps. You’ll see the projects folder’s <code>.htaccess</code> there. The private data folder is beside <code>public_html</code> in your account’s home folder.</p>
+    <p class="source"><a href="https://docs.cpanel.net/cpanel/files/file-manager/">cPanel File Manager instructions</a></p>
+    <h3>Use SSH from PowerShell</h3>
+    <p>SSH gives you a terminal on BigRock. Run this from the Windows working folder. It uses your saved private key and the saved identity of the verified host.</p>
+    <pre><code>Set-Location 'E:\Documents\ChatGPT\Programming\abhinavkr.com'
+ssh -p 22 -i local-only/credentials/github-homepage-deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=local-only/credentials/known_hosts sa1792ca@66.116.209.33</code></pre>
+    <p>After it connects, the commands run on Linux. Try these to see where you are, list the web files, and return to Windows:</p>
+    <pre><code>pwd
+ls -la public_html
+ls -la public_html/projects
+exit</code></pre>
+    <p class="source"><a href="https://docs.cpanel.net/cpanel/security/ssh-access/">cPanel SSH Access instructions</a></p>
+  </section>
+
+  <section id="logins">
+    <h2>Which login goes where</h2>
+    <table>
+      <thead><tr><th scope="col">What you’re opening</th><th scope="col">What you use</th></tr></thead>
+      <tbody>
+        <tr><td>GitHub</td><td>Your GitHub account. GitHub Desktop can sign in through your browser.</td></tr>
+        <tr><td>BigRock or cPanel</td><td>Your hosting account login and its cPanel access.</td></tr>
+        <tr><td>SSH terminal</td><td>User <code>sa1792ca</code> and the private key <code>local-only/credentials/github-homepage-deploy</code>. The matching <code>.pub</code> key is authorized on BigRock.</td></tr>
+        <tr><td>Browser prompt for the apps</td><td>User <code>abhinav4848</code> and the password in <code>local-only/credentials/projects-login.txt</code> on your computer. Apache reads <code>public_html/projects/.htaccess</code> and checks the hash in <code>/home1/sa1792ca/.htpasswds/projects</code>.</td></tr>
+      </tbody>
+    </table>
+    <p>GitHub Actions has its own copy of the deployment key saved under <strong>Settings → Secrets and variables → Actions</strong>. Once the workflow starts, GitHub supplies the stored secret to its temporary computer. Your computer can be switched off while it runs.</p>
+    <ul>
+      <li><strong>Variables</strong> are <code>HOMEPAGE_SSH_HOST</code> (<code>66.116.209.33</code>), <code>HOMEPAGE_SSH_PORT</code> (<code>22</code>), <code>HOMEPAGE_SSH_USER</code> (<code>sa1792ca</code>), <code>HOMEPAGE_DIRECTORY</code> (<code>/home1/sa1792ca/public_html</code>), and <code>HOMEPAGE_AUTO_DEPLOY</code> (<code>true</code> to enable automatic publishing).</li>
+      <li><strong>Secrets</strong> are <code>HOMEPAGE_SSH_KEY</code> (the full contents of the private key file) and <code>HOMEPAGE_KNOWN_HOSTS</code> (the contents of <code>local-only/credentials/known_hosts</code>). The pinned host identity lets SSH confirm it reached your server. GitHub lets you replace secrets after saving them.</li>
+    </ul>
+    <p>Keep a private backup of <code>github-homepage-deploy</code>, <code>github-homepage-deploy.pub</code>, <code>known_hosts</code>, and <code>projects-login.txt</code> from <code>local-only/credentials/</code>, along with your BigRock and GitHub account recovery details. Restore those files into <code>local-only/credentials/</code> after cloning on a new computer.</p>
+    <p>If you lose the deployment key, you can create a replacement from PowerShell in the working folder:</p>
+    <pre><code>New-Item -ItemType Directory -Force local-only/credentials | Out-Null
+ssh-keygen -t rsa -b 4096 -f local-only/credentials/github-homepage-deploy-new -C "abhinavkr deploy"</code></pre>
+    <ol>
+      <li>Leave the passphrase prompt blank for this key so Actions can connect unattended.</li>
+      <li>In <strong>cPanel → SSH Access → Manage SSH Keys</strong>, import the new <code>.pub</code> file’s contents as a public key. Open <strong>Manage</strong> and authorize it.</li>
+      <li>In GitHub’s Actions settings, replace <code>HOMEPAGE_SSH_KEY</code> with the entire new private key. In your local SSH command above, change <code>-i local-only/credentials/github-homepage-deploy</code> to <code>-i local-only/credentials/github-homepage-deploy-new</code>.</li>
+      <li>Run the homepage dry run and test SSH from PowerShell. Once both connect, deauthorize the old key in cPanel and back up the replacement.</li>
+    </ol>
+    <p>To reset the projects browser password yourself, connect over SSH and run the command below. It asks for the new password twice. Put that new value on the <strong>Password</strong> line in your local login file and test the page in a private browser window.</p>
+    <pre><code>htpasswd -B /home1/sa1792ca/.htpasswds/projects abhinav4848</code></pre>
+    <p class="source"><a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets">GitHub Actions secrets instructions</a></p>
+  </section>
+
+  <section id="data">
+    <h2>Keep your data and clean up safely</h2>
+    <p>The server keeps app settings in <code>/home1/sa1792ca/projects-data/config/</code> and SQLite databases in <code>/home1/sa1792ca/projects-data/databases/</code>. Each app reads its own <code>.env</code> to find its database. Your computer has separate database and settings copies under <code>projects-data/</code>. The location chosen by <code>LEGACY_PROJECT_DATA</code> in the server’s <code>.htaccess</code> is the live copy for staging.</p>
+    <p>For a fresh installation, run <code>python scripts/init-project-databases.py</code> from the repository root. It creates empty databases and missing settings. To carry over your records, restore a backup of the database separately. Keep uploaded files with it, because the database holds the filenames while the files themselves live in the app’s attachment folders.</p>
+    <p>For example, to take a snapshot of Media while it is running, connect over SSH and run:</p>
+    <pre><code>mkdir -p ~/manual-backups
+snapshot="$HOME/manual-backups/media-$(date +%F-%H%M%S).sqlite"
+sqlite3 "$HOME/projects-data/databases/media.sqlite" ".backup '$snapshot'"
+printf '%s\n' "$snapshot"</code></pre>
+    <p>Download the resulting file from <code>manual-backups</code> in cPanel, along with Media’s <code>public_html/projects/media/storage/files/</code> and its private config. For a full recovery, also save each app’s database and uploads, the projects <code>.htaccess</code>, and its password file. Keep those backups private.</p>
+    <p class="source"><a href="https://sqlite.org/backup.html">SQLite backup documentation</a></p>
+    <h3>What was cleared out</h3>
+    <p>Historical setup screenshots, previews, one-time scripts, and the downloaded PHP runtime are preserved in <code>local-only/backups/local-setup-2026-11-26</code>. The current preview instructions are in <code>README.md</code> and <code>docs/projects/README.md</code>. Credentials are kept separately in <code>local-only/credentials</code>.</p>
+    <p>Keep the versioned source, deployment scripts and tests, the working copy’s <code>.git</code> history, and the private credentials and data. The server publishes only the homepage files and app code the workflows select. On BigRock, the deployed homepage assets matched the current source and there was no <code>.git</code> folder under <code>public_html</code>.</p>
+    <p>When you retire a file in future, remove it from Git, push that change, and verify the updated page. These upload scripts leave extra files on BigRock. If the old server file also needs removal, use cPanel to move that specific file to a private backup after checking its dependencies.</p>
+  </section>
+</main>
+</body>
+</html>

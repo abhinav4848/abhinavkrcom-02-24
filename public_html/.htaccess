@@ -1,0 +1,25 @@
+# BEGIN abhinavkr website routing
+DirectoryIndex index.php index.html index.htm
+RewriteEngine On
+
+# Keep externally requested physical folders out of the public page address.
+RewriteCond %{THE_REQUEST} "\s/+[^\s?]*homepage(?:[/\s?])"
+RewriteCond %{REQUEST_URI} ^(.*)/homepage(?:/|$)
+RewriteRule ^homepage/?(?:index\.htm)?$ %1/ [R=302,L]
+
+RewriteCond %{THE_REQUEST} "\s/+[^\s?]*wordpress/"
+RewriteCond %{REQUEST_URI} ^(.*)/wordpress/
+RewriteRule ^wordpress/(blog|musings|personal|spsdarj)(?:/(.*))?$ %1/$1/$2 [R=302,L]
+
+# Normalize blog directory URLs before mapping them to the physical folders.
+RewriteCond %{REQUEST_URI} ^(.*/)(?:blog|musings|personal|spsdarj)$
+RewriteRule ^(blog|musings|personal|spsdarj)$ %1$1/ [R=302,L]
+
+RewriteRule ^(?:index\.html?|index\.php)?$ homepage/index.htm [L]
+RewriteRule ^((?:css|image)(?:/.*)?)$ homepage/$1 [L]
+
+# The filesystem check also permits local copies with blogs at the web root.
+RewriteCond %{REQUEST_FILENAME} ^(.+?)/(?:blog|musings|personal|spsdarj)(?:/.*)?$
+RewriteCond %1/wordpress/$1/index.php -f
+RewriteRule ^(blog|musings|personal|spsdarj)(?:/(.*))?$ wordpress/$1/$2 [L]
+# END abhinavkr website routing

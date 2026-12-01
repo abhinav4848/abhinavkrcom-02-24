@@ -1,131 +1,136 @@
-# abhinavkr.com homepage
+# abhinavkr.com
 
-Source files for the homepage at <https://abhinavkr.com/>.
+Working checkout: `E:\Documents\ChatGPT\Programming\abhinavkr.com`.
 
-## Design preferences
+The `public_html` folder follows the live server's layout. Homepage and project code publishes through GitHub Actions. WordPress remains managed through WordPress and the hosting account.
 
-The homepage follows the Creator direction with readable Manrope sans-serif type, comfortable line spacing, and a persistent light/dark theme toggle. Avoid the crowded, decorative serif typography used in the earlier Editorial and Personal desk concepts.
-
-Order the gallery: In Scotland (abhinav2), On camera (abhinav3), Studio, Med school days (med-school-days.jpg). Keep the salary video first with its supplied junior-doctor-salary.png thumbnail and 400k+ views label. The journey video comes second, titled "My Full Journey to Becoming a Doctor in UK as an IMG", with the supplied full-journey-img-doctor.png thumbnail. Keep @drabhinavkr clearly labelled as the main YouTube channel and @DrAbhinavLifestyle as the second, travel/lifestyle channel.
-
-Use the selected lime accent (#7FFF09) for primary actions while keeping the light/dark palettes and each social network's brand colours and icons. Preserve every social, writing, and project link. Order the coloured dropdowns: visiting card, writing, projects, then email updates. Keep the original QR card and Kit signup.
-
-Keep newsletter signup in a closed-by-default dropdown so it does not take up a full section of the homepage.
-
-Keep the bottom no-nonsense About me section linked from the top navigation. It covers medicine in India and the UK, PLAB videos, the salary video's 400k+ views, other creative interests, and Google Street View uploads with a 360 camera. Writing and project links use a coloured glow and shadow on hover and keyboard focus, without an underline.
-
-## Folder structure
+## Folder map
 
 ```text
-homepage/
-  index.htm
-  css/
-  image/
-apps/
-schemas/
-scripts/
-  deploy-homepage.sh
-  configure-site-routing.py
-  deploy-projects.sh
-  stamp-site.mjs
-.github/workflows/
+abhinavkr.com/
+  public_html/                   Website files, arranged like the server
+    .htaccess                    Editable website routing
+    homepage/                    Landing page, CSS, and images
+    projects/                    Personal applications
+    wordpress/                   Local copy of all four blogs; ignored by Git
+    .well-known/                 Hosting support files; ignored by Git
+    cgi-bin/                     Hosting support files; ignored by Git
+  projects-data/                 Private SQLite databases and live .env files; ignored by Git
+    databases/
+    config/
+  database-schemas/              Empty database definitions used for new installations
+  config-examples/               Example configuration without live credentials
+  scripts/                       Publishing, local preview, setup, and checks
+  tools/sca-flashcards/          Flashcard build inputs, checks, and ZIP packaging
+  docs/                          Deployment guide, project instructions, and asset credits
+  local-only/                    Credentials, check results, and generated files; ignored by Git
+    credentials/
+    check-results/
+    build/
+    backups/                     Historical local setup files
+  .github/workflows/             GitHub Actions definitions
+  .git/                          Git's version history; managed by Git
+  .gitignore
+  .gitattributes
+  README.md
 ```
 
-Edit `homepage/index.htm` for the landing page, `homepage/css/style.css` for its styling, and `homepage/css/formkit.css` for the Kit newsletter embed. The image and icon files are under `homepage/image/`.
+A fresh Git clone contains the tracked source, examples, schemas, tools, and documentation. Restore the ignored WordPress files, private data, uploads, and credentials from your own backups when you need those local copies. The current checkout includes a copy of the server's WordPress files and project uploads. Generated WordPress caches, update staging directories, temporary media uploads, and error logs are omitted from that copy.
 
-The server layout is:
+## Local paths and server paths
 
-```text
-public_html/
-  .htaccess
-  homepage/
-    index.htm
-    css/
-    image/
-  projects/
-  wordpress/
-    blog/
-    musings/
-    personal/
-    spsdarj/
-```
+| Local path, relative to this checkout | Server destination | Managed by |
+| --- | --- | --- |
+| `public_html/homepage/` | `/home1/sa1792ca/public_html/homepage/` | Publish homepage workflow |
+| `public_html/.htaccess` | Managed section of `/home1/sa1792ca/public_html/.htaccess` | Publish homepage workflow |
+| `public_html/projects/` | `/home1/sa1792ca/public_html/projects/` | Publish personal projects workflow |
+| `projects-data/` | `/home1/sa1792ca/projects-data/` | Local setup or private data restore; existing server records retained |
+| `public_html/wordpress/` | `/home1/sa1792ca/public_html/wordpress/` | WordPress dashboard, cPanel, or manual restore |
+| `public_html/projects/*/files/` and `media/storage/` | Same paths inside server `public_html/projects/` | Application uploads or private restore |
+| `local-only/credentials/` | Deployment key also stored in GitHub Actions Secrets | Private local backup and GitHub settings |
 
-Apache's root `.htaccess` serves `homepage/index.htm` at `/` and maps `/css/` and `/image/` to the homepage's asset folders. `/blog/`, `/musings/`, `/personal/`, and `/spsdarj/` map to their installations in `wordpress/`. Visitors keep the existing public addresses. Projects use `/projects/` and their existing login.
+`database-schemas/` and the database initializer are sent to a temporary folder outside the server web root during project deployment. They create missing databases, then the temporary folder is removed. Guides, configuration examples, flashcard tools, Git metadata, and local-only files are not published as website files.
 
-`scripts/configure-site-routing.py` maintains a marked block in the root `.htaccess` and preserves the hosting account's PHP directives. Each WordPress installation also has routing for its clean public address. WordPress files, uploads, settings, and databases are managed on the host.
+The local WordPress copy is a snapshot. Updates made in the WordPress dashboard stay on the server until you download another copy. WordPress MySQL databases are separate from its files and need their own backups. Private SQLite records and uploaded files also need separate backups; GitHub holds their application code.
 
-## Working copy
+## What to edit
 
-```sh
-git clone https://github.com/abhinav4848/abhinavkrcom-02-24.git abhinavkr-homepage
-cd abhinavkr-homepage
-```
+- Homepage: `public_html/homepage/index.htm` and its `css/` and `image/` folders.
+- Projects: `public_html/projects/<project>/`.
+- Root routing: `public_html/.htaccess`, inside the BEGIN/END markers. The publisher preserves cPanel's additional PHP directives on the server.
+- Database structure for new installations: `database-schemas/<name>.sql`.
+- Flashcard synonyms, OCR inputs, and maintenance: `tools/sca-flashcards/`.
+- WordPress content, themes, plugins, and updates: the corresponding WordPress dashboard.
 
-Use this checkout for future edits. The older `D:\abhinavkr.com\02_24` copy is replaced by `D:\abhinavkr.com\homepage`. Its previous contents are preserved in `D:\abhinavkr.com backups\homepage-before-reorganization-2026-12-01`.
+The server-only Projects `.htaccess` protects the applications with the folder login and sets the private data directory. Its downloaded local copy is ignored by Git. A template is in `config-examples/projects.htaccess.example`.
 
-## Preview locally
+## Save and publish
 
-```sh
-python -m http.server --directory homepage 8000
-```
+From this checkout:
 
-Open <http://localhost:8000/index.htm>. This previews the static homepage and its assets. An Apache server using the root routing is needed to preview the combined homepage, projects, and WordPress URLs.
-
-## Save changes to GitHub
-
-```sh
+```powershell
 git status
 git diff
-git add homepage
+git add public_html/homepage
 git commit -m "Update homepage"
 git push origin main
 ```
 
-When changing a workflow, deployment script, or documentation, stage those named files too.
+Stage the named project, script, workflow, or documentation files when changing those instead. Git ignores local WordPress files, live databases and `.env` settings, uploads, and `local-only/`.
 
-## Automatic publishing
+- **Publish homepage** checks links and update timestamps, uploads homepage assets and HTML, and applies the root routing section.
+- **Publish personal projects** checks the applications and fresh database setup, creates missing server databases, and publishes project code. Existing database files, settings, authentication, and uploads are retained.
 
-The **Publish homepage** workflow runs for pushes to `main` that change `homepage/`, its publishing tools, or its workflow. It checks and stamps the update date, uploads assets before `index.htm`, and configures root routing.
+Both workflows can also run from GitHub's Actions page. The homepage workflow supports a dry run. Their repository variable `HOMEPAGE_DIRECTORY` remains `/home1/sa1792ca/public_html`; renaming this local checkout does not change the hosting destination.
 
-| Repository source | Hosting destination | Public URL |
-| --- | --- | --- |
-| `homepage/index.htm` | `public_html/homepage/index.htm` | `/` |
-| `homepage/css/` | `public_html/homepage/css/` | `/css/` |
-| `homepage/image/` | `public_html/homepage/image/` | `/image/` |
-| `apps/` | `public_html/projects/` | `/projects/` |
+The GitHub repository URL is still `https://github.com/abhinav4848/abhinavkrcom-02-24.git`. The local folder name is independent of the repository's remote name. Clone it with the chosen local name:
 
-The **Publish personal projects** workflow handles app changes. See `apps/README.md` for databases and app setup. Extra files on the host are retained by routine uploads. The homepage workflow updates its managed root routing block on each run.
+```sh
+git clone https://github.com/abhinav4848/abhinavkrcom-02-24.git abhinavkr.com
+cd abhinavkr.com
+```
 
-The Bookmarks app lives in `apps/bookmarks/` and publishes at `/projects/bookmarks/`. Its existing bookmarks are stored privately in `bookmarks.sqlite`, with configuration in `config/bookmarks/.env` inside the data directory. New installs create an empty database automatically from `schemas/bookmarks.sql`. GitHub contains the source and schema; database backups stay private.
+## Data setup and local preview
 
-The matching local copy is `D:\abhinavkr.com\projects\bookmarks`, with data under `D:\abhinavkr.com\private-data`. The original standalone `D:\abhinavkr.com\sites` files are preserved in `D:\abhinavkr.com backups\sites-before-project-integration-2026-12-01`. Make ongoing source changes in this repository.
+Create missing local SQLite databases and settings:
 
-The temporary address is <http://sh00003.bigrock.tempwebhost.net/~sa1792ca/>. Internal routing supports its `/~sa1792ca/` prefix. Publishing and folder changes do not change public DNS.
+```sh
+python scripts/init-project-databases.py
+```
 
-## Automatic update date
+This uses `database-schemas/` and writes to `projects-data/`. Existing files are retained. Copy configuration examples from `config-examples/projects/` when customizing settings. `DB_DATABASE` may be absolute or relative to the private `.env` file. Both patient applications share the patients database; the learning examples share the learning database.
 
-Before publication, `scripts/stamp-site.mjs` stamps `homepage/index.htm` with the latest commit date affecting `homepage/`, in UK time. Run `node --test scripts/stamp-site.test.mjs` to check this behavior. To generate a local preview, use `node scripts/stamp-site.mjs --output .deploy/stamped-preview.html`.
+With PHP and PDO SQLite available, preview the homepage and projects:
 
-## Repository settings
+```sh
+php -S 127.0.0.1:8001 -t public_html scripts/preview-site.php
+```
 
-Under **Settings → Secrets and variables → Actions**:
+Open `http://127.0.0.1:8001/` or `http://127.0.0.1:8001/projects/`. This loopback preview supports homepage routing and the personal projects. WordPress preview requires its own MySQL and Apache setup; use the live blogs for normal WordPress work.
 
-| Kind | Name | Value or purpose |
-| --- | --- | --- |
-| Variable | `HOMEPAGE_SSH_HOST` | `66.116.209.33` |
-| Variable | `HOMEPAGE_SSH_PORT` | `22` |
-| Variable | `HOMEPAGE_SSH_USER` | `sa1792ca` |
-| Variable | `HOMEPAGE_DIRECTORY` | `/home1/sa1792ca/public_html` |
-| Variable | `HOMEPAGE_AUTO_DEPLOY` | `true` enables automatic publishing |
-| Secret | `HOMEPAGE_SSH_KEY` | Dedicated deployment private key |
-| Secret | `HOMEPAGE_KNOWN_HOSTS` | Pinned SSH host identity |
+For a static homepage preview without PHP:
 
-`HOMEPAGE_DIRECTORY` identifies the web root. The homepage script appends `/homepage` and the projects script appends `/projects`. The local credentials are under the Git-ignored `.deploy/` folder. Keep a private backup of those files.
+```sh
+python -m http.server --directory public_html/homepage 8000
+```
 
-## Preview or publish manually
+Open `http://127.0.0.1:8000/index.htm`.
 
-Open **Actions → Publish homepage → Run workflow** on `main`. Leave **dry_run** checked to preview transfers and routing changes. Uncheck it to publish.
+## Checks
 
-Setting `HOMEPAGE_AUTO_DEPLOY` to `false` pauses automatic publishing. Manual homepage runs remain available. The projects workflow requires this setting to be `true` for its manual runs too.
+```sh
+node scripts/verify-projects.cjs
+node tools/sca-flashcards/verify.cjs
+node --test scripts/stamp-site.test.mjs
+python -m unittest discover -s scripts -p test_configure_site_routing.py
+```
 
-One-time reorganization backups are stored privately under the hosting account's `homepage-backups/` folder. Routine publishing preserves them.
+The homepage update time uses the latest commit affecting `public_html/homepage/`, in UK time. To stamp an ignored local preview, run `node scripts/stamp-site.mjs --output local-only/build/homepage-preview.html`.
+
+## Credentials and recovery
+
+Keep a private backup of `local-only/credentials/`, `projects-data/`, uploaded files, and the WordPress files and database exports. The local credentials folder contains the SSH key, its public half, the pinned server identity, and the Projects folder login. None belongs in GitHub source.
+
+GitHub Actions uses its own saved copies of `HOMEPAGE_SSH_KEY` and `HOMEPAGE_KNOWN_HOSTS`. The other settings remain `HOMEPAGE_SSH_HOST=66.116.209.33`, `HOMEPAGE_SSH_PORT=22`, `HOMEPAGE_SSH_USER=sa1792ca`, and `HOMEPAGE_AUTO_DEPLOY=true`.
+
+Use [the illustrated deployment guide](docs/deployment-guide.html), [project setup instructions](docs/projects/README.md), [script reference](scripts/README.md), [design preferences](docs/design.md), and [asset credits](docs/assets.md) for more detail.

@@ -29,9 +29,9 @@ def initialize_database(schema, database):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     root = Path(__file__).resolve().parent.parent
-    parser.add_argument("--data-dir", type=Path, default=root / "private-data")
+    parser.add_argument("--data-dir", type=Path, default=root / "projects-data")
     args = parser.parse_args()
-    sources = sorted((root / "schemas").glob("*.sql"))
+    sources = sorted((root / "database-schemas").glob("*.sql"))
     if not sources:
         parser.error("No SQLite schema files found.")
     data = args.data_dir

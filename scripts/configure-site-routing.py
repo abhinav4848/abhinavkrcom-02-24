@@ -1,6 +1,7 @@
 """Install the website's root routing while preserving hosting directives."""
 
 import argparse
+import base64
 import os
 from pathlib import Path
 import re
@@ -12,36 +13,16 @@ BEGIN = b'# BEGIN abhinavkr website routing'
 END = b'# END abhinavkr website routing'
 
 
-def routing_block():
-    return r'''# BEGIN abhinavkr website routing
-DirectoryIndex index.php index.html index.htm
-RewriteEngine On
-
-# Keep externally requested physical folders out of the public page address.
-RewriteCond %{THE_REQUEST} "\s/+[^\s?]*homepage(?:[/\s?])"
-RewriteCond %{REQUEST_URI} ^(.*)/homepage(?:/|$)
-RewriteRule ^homepage/?(?:index\.htm)?$ %1/ [R=302,L]
-
-RewriteCond %{THE_REQUEST} "\s/+[^\s?]*wordpress/"
-RewriteCond %{REQUEST_URI} ^(.*)/wordpress/
-RewriteRule ^wordpress/(blog|musings|personal|spsdarj)(?:/(.*))?$ %1/$1/$2 [R=302,L]
-
-# Normalize blog directory URLs before mapping them to the physical folders.
-RewriteCond %{REQUEST_URI} ^(.*/)(?:blog|musings|personal|spsdarj)$
-RewriteRule ^(blog|musings|personal|spsdarj)$ %1$1/ [R=302,L]
-
-RewriteRule ^(?:index\.html?|index\.php)?$ homepage/index.htm [L]
-RewriteRule ^((?:css|image)(?:/.*)?)$ homepage/$1 [L]
-
-# The filesystem check also permits local copies with blogs at the web root.
-RewriteCond %{REQUEST_FILENAME} ^(.+?)/(?:blog|musings|personal|spsdarj)(?:/.*)?$
-RewriteCond %1/wordpress/$1/index.php -f
-RewriteRule ^(blog|musings|personal|spsdarj)(?:/(.*))?$ wordpress/$1/$2 [L]
-# END abhinavkr website routing
-'''.encode('utf-8')
+def routing_block(source=None):
+    if source is None:
+        source = (Path(__file__).resolve().parent.parent / 'public_html/.htaccess').read_bytes()
+    source = source.replace(b'\r\n', b'\n')
+    if source.count(BEGIN) != 1 or source.count(END) != 1 or not source.startswith(BEGIN + b'\n') or not source.rstrip().endswith(END):
+        raise RuntimeError('The source .htaccess must contain one complete managed routing block.')
+    return source.rstrip() + b'\n'
 
 
-def configure(root, check=False):
+def configure(root, check=False, routing=None):
     root = Path(root)
     if root.is_symlink():
         raise RuntimeError('The web root must be a regular directory.')
@@ -59,7 +40,7 @@ def configure(root, check=False):
     if BEGIN in original and not pattern.search(original):
         raise RuntimeError('The existing routing block needs review.')
     remaining = pattern.sub(b'', original)
-    updated = routing_block() + remaining
+    updated = routing_block(routing) + remaining
     if updated == original:
         print('Website routing already matches the published layout.')
         return
@@ -87,5 +68,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('document_root', type=Path)
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--routing-base64', help='Source routing block when this script runs over SSH stdin')
     args = parser.parse_args()
-    configure(args.document_root, args.check)
+    routing = base64.b64decode(args.routing_base64, validate=True) if args.routing_base64 else None
+    configure(args.document_root, args.check, routing)

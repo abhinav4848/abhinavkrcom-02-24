@@ -30,11 +30,11 @@ esac
 homepage_repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 cd -- "$homepage_repo"
 homepage_destination="$HOMEPAGE_DIRECTORY/homepage"
-[[ -d homepage && ! -L homepage ]] || fail 'Missing regular homepage directory.'
-[[ -f homepage/index.htm && ! -L homepage/index.htm ]] || fail 'Missing regular homepage/index.htm file.'
+[[ -d public_html/homepage && ! -L public_html/homepage ]] || fail 'Missing regular homepage directory.'
+[[ -f public_html/homepage/index.htm && ! -L public_html/homepage/index.htm ]] || fail 'Missing regular public_html/homepage/index.htm file.'
 for homepage_assets in css image; do
-    [[ -d "homepage/$homepage_assets" && ! -L "homepage/$homepage_assets" ]] || fail "Missing regular homepage/$homepage_assets directory."
-    [[ -z "$(find "homepage/$homepage_assets" -type l -print -quit)" ]] || fail 'Source assets must not contain symbolic links.'
+    [[ -d "public_html/homepage/$homepage_assets" && ! -L "public_html/homepage/$homepage_assets" ]] || fail "Missing regular homepage/$homepage_assets directory."
+    [[ -z "$(find "public_html/homepage/$homepage_assets" -type l -print -quit)" ]] || fail 'Source assets must not contain symbolic links.'
 done
 
 homepage_ssh_dir=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/homepage-ssh.XXXXXX")
@@ -77,15 +77,16 @@ fi
 # Assets arrive first; HTML is sent only after the asset transfer succeeds.
 # No --delete option is used, so older assets remain available.
 rsync "${homepage_rsync_options[@]}" -e "ssh -F '$homepage_ssh_dir/config'" \
-    -- homepage/css homepage/image "homepage-site:$homepage_destination/"
+    -- public_html/homepage/css public_html/homepage/image "homepage-site:$homepage_destination/"
 rsync "${homepage_rsync_options[@]}" -e "ssh -F '$homepage_ssh_dir/config'" \
-    -- homepage/index.htm "homepage-site:$homepage_destination/"
+    -- public_html/homepage/index.htm "homepage-site:$homepage_destination/"
 
 homepage_routing_options=()
 if [[ "${HOMEPAGE_DRY_RUN:-true}" == true ]]; then
     homepage_routing_options+=(--check)
 fi
 ssh -F "$homepage_ssh_dir/config" homepage-site \
-    python3 - "$HOMEPAGE_DIRECTORY" "${homepage_routing_options[@]}" < scripts/configure-site-routing.py
+    python3 - "$HOMEPAGE_DIRECTORY" "${homepage_routing_options[@]}" \
+    --routing-base64 "$(base64 < public_html/.htaccess | tr -d '\r\n')" < scripts/configure-site-routing.py
 
 printf 'Homepage upload finished (dry run: %s).\n' "${HOMEPAGE_DRY_RUN:-true}"

@@ -5,8 +5,9 @@ on:
   push:
     branches: [main]
     paths:
-      - homepage/**
+      - public_html/homepage/**
       - scripts/deploy-homepage.sh
+      - public_html/.htaccess
       - scripts/configure-site-routing.py
       - scripts/test_configure_site_routing.py
       - scripts/stamp-site.mjs

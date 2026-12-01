@@ -35,13 +35,12 @@ mkdir -p "$projects/lexicon/files" "$projects/media/storage/files" "$projects/me
 rsync --recursive --perms --checksum --delay-updates --itemize-changes \
     --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
     --exclude='.*' --exclude='README.md' --exclude='files/' --exclude='storage/' \
-    --exclude='/sca-flashcards/tools/' --exclude='/sca-flashcards/Start Browser.cmd' \
-    "$staging/apps/" "$projects/"
+    "$staging/public_html/projects/" "$projects/"
 REMOTE
 
 remote_command=$(printf 'bash -c %q -- %q' "$deploy_remote" "$HOMEPAGE_DIRECTORY")
 # The archive is generated from the commit. Ignored databases and attachments stay off the runner.
-git archive HEAD apps schemas scripts/init-project-databases.py |
+git archive HEAD public_html/projects database-schemas scripts/init-project-databases.py |
     ssh -p "$HOMEPAGE_SSH_PORT" -i "$connection_files/key" \
         -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes \
         -o "UserKnownHostsFile=$connection_files/known_hosts" -o ConnectTimeout=15 \
