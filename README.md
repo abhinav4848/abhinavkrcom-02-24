@@ -2,7 +2,7 @@
 
 Working checkout: `E:\Documents\ChatGPT\Programming\abhinavkr.com`.
 
-The `public_html` folder follows the live server's layout. Homepage and project code publishes through GitHub Actions. WordPress remains managed through WordPress and the hosting account.
+The `public_html` folder follows the live server's layout. Homepage and project code publishes through GitHub Actions. WordPress and YOURLS are managed separately through their applications and the hosting account.
 
 ## Folder map
 
@@ -13,6 +13,7 @@ abhinavkr.com/
     homepage/                    Landing page, CSS, and images
     projects/                    Personal applications
     wordpress/                   Local copy of all four blogs; ignored by Git
+    yourls/                      YOURLS shortener at /s/; ignored by Git
     .well-known/                 Hosting support files; ignored by Git
     cgi-bin/                     Hosting support files; ignored by Git
   projects-data/                 Private SQLite databases and live .env files; ignored by Git
@@ -35,7 +36,7 @@ abhinavkr.com/
   README.md
 ```
 
-A fresh Git clone contains the tracked source, examples, schemas, tools, and documentation. Restore the ignored WordPress files, private data, uploads, and credentials from your own backups when you need those local copies. The current checkout includes a copy of the server's WordPress files and project uploads. Generated WordPress caches, update staging directories, temporary media uploads, and error logs are omitted from that copy.
+A fresh Git clone contains the tracked source, examples, schemas, tools, and documentation. Restore the ignored WordPress and YOURLS files, private data, uploads, and credentials from your own backups when you need those local copies. The current checkout includes copies of the server's WordPress and YOURLS files and project uploads. Generated WordPress caches, update staging directories, temporary media uploads, and error logs are omitted from that copy.
 
 ## Local paths and server paths
 
@@ -46,12 +47,13 @@ A fresh Git clone contains the tracked source, examples, schemas, tools, and doc
 | `public_html/projects/` | `/home1/sa1792ca/public_html/projects/` | Publish personal projects workflow |
 | `projects-data/` | `/home1/sa1792ca/projects-data/` | Local setup or private data restore; existing server records retained |
 | `public_html/wordpress/` | `/home1/sa1792ca/public_html/wordpress/` | WordPress dashboard, cPanel, or manual restore |
+| `public_html/yourls/` | `/home1/sa1792ca/public_html/yourls/` | YOURLS release upload or manual restore; public URLs use `/s/` |
 | `public_html/projects/*/files/` and `media/storage/` | Same paths inside server `public_html/projects/` | Application uploads or private restore |
 | `local-only/credentials/` | Deployment key also stored in GitHub Actions Secrets | Private local backup and GitHub settings |
 
 `database-schemas/` and the database initializer are sent to a temporary folder outside the server web root during project deployment. They create missing databases, then the temporary folder is removed. Guides, configuration examples, flashcard tools, Git metadata, and local-only files are not published as website files.
 
-The local WordPress copy is a snapshot. Updates made in the WordPress dashboard stay on the server until you download another copy. WordPress MySQL databases are separate from its files and need their own backups. Private SQLite records and uploaded files also need separate backups; GitHub holds their application code.
+The local WordPress and YOURLS copies are snapshots. Updates made on the server stay there until you download another copy. Their MySQL databases are separate from the files and need their own backups. Private SQLite records and uploaded files also need separate backups; GitHub holds their application code. See [YOURLS maintenance](docs/yourls.md) for its settings and clean short-link routing.
 
 ## What to edit
 

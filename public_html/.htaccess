@@ -11,6 +11,14 @@ RewriteCond %{THE_REQUEST} "\s/+[^\s?]*wordpress/"
 RewriteCond %{REQUEST_URI} ^(.*)/wordpress/
 RewriteRule ^wordpress/(blog|musings|personal|spsdarj)(?:/(.*))?$ %1/$1/$2 [R=302,L]
 
+# YOURLS lives in its own folder while existing short links keep /s/.
+RewriteCond %{THE_REQUEST} "\s/+[^\s?]*yourls(?:[/\s?])"
+RewriteCond %{REQUEST_URI} ^(.*)/yourls(?:/|$)
+RewriteRule ^yourls(?:/(.*))?$ %1/s/$1 [R=302,L]
+
+RewriteCond %{REQUEST_URI} ^(.*/)s$
+RewriteRule ^s$ %1s/ [R=302,L]
+
 # Normalize blog directory URLs before mapping them to the physical folders.
 RewriteCond %{REQUEST_URI} ^(.*/)(?:blog|musings|personal|spsdarj)$
 RewriteRule ^(blog|musings|personal|spsdarj)$ %1$1/ [R=302,L]
@@ -22,4 +30,8 @@ RewriteRule ^((?:css|image)(?:/.*)?)$ homepage/$1 [L]
 RewriteCond %{REQUEST_FILENAME} ^(.+?)/(?:blog|musings|personal|spsdarj)(?:/.*)?$
 RewriteCond %1/wordpress/$1/index.php -f
 RewriteRule ^(blog|musings|personal|spsdarj)(?:/(.*))?$ wordpress/$1/$2 [L]
+
+RewriteCond %{REQUEST_FILENAME} ^(.+?)/s(?:/.*)?$
+RewriteCond %1/yourls/yourls-loader.php -f
+RewriteRule ^s(?:/(.*))?$ yourls/$1 [L]
 # END abhinavkr website routing

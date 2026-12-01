@@ -19,6 +19,7 @@ __pycache__/
 /local-only/
 /projects-data/
 /public_html/wordpress/
+/public_html/yourls/
 /public_html/.well-known/
 /public_html/cgi-bin/
 /public_html/projects/.htaccess
