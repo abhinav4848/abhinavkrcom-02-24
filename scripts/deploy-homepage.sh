@@ -29,11 +29,12 @@ esac
 
 homepage_repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 cd -- "$homepage_repo"
-[[ -d site && ! -L site ]] || fail 'Missing regular site directory.'
-[[ -f site/index.html && ! -L site/index.html ]] || fail 'Missing regular site/index.html file.'
+homepage_destination="$HOMEPAGE_DIRECTORY/homepage"
+[[ -d homepage && ! -L homepage ]] || fail 'Missing regular homepage directory.'
+[[ -f homepage/index.htm && ! -L homepage/index.htm ]] || fail 'Missing regular homepage/index.htm file.'
 for homepage_assets in css image; do
-    [[ -d "site/$homepage_assets" && ! -L "site/$homepage_assets" ]] || fail "Missing regular site/$homepage_assets directory."
-    [[ -z "$(find "site/$homepage_assets" -type l -print -quit)" ]] || fail 'Source assets must not contain symbolic links.'
+    [[ -d "homepage/$homepage_assets" && ! -L "homepage/$homepage_assets" ]] || fail "Missing regular homepage/$homepage_assets directory."
+    [[ -z "$(find "homepage/$homepage_assets" -type l -print -quit)" ]] || fail 'Source assets must not contain symbolic links.'
 done
 
 homepage_ssh_dir=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/homepage-ssh.XXXXXX")
@@ -61,11 +62,11 @@ Host homepage-site
     LogLevel ERROR
 EOF
 
-# Verify the existing target without creating or changing any other folder.
+# Verify the dedicated homepage destination.
 ssh -F "$homepage_ssh_dir/config" homepage-site \
-    "test -d '$HOMEPAGE_DIRECTORY' && test ! -L '$HOMEPAGE_DIRECTORY' && test ! -L '$HOMEPAGE_DIRECTORY/css' && test ! -L '$HOMEPAGE_DIRECTORY/image' && command -v rsync >/dev/null"
+    "test -d '$HOMEPAGE_DIRECTORY' && test ! -L '$HOMEPAGE_DIRECTORY' && test -d '$homepage_destination' && test ! -L '$homepage_destination' && test ! -L '$homepage_destination/css' && test ! -L '$homepage_destination/image' && command -v rsync >/dev/null && command -v python3 >/dev/null"
 
-homepage_rsync_options=(--recursive --links --times --compress --checksum --safe-links --delay-updates --itemize-changes --protect-args --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r)
+homepage_rsync_options=(--recursive --perms --links --times --compress --checksum --safe-links --delay-updates --itemize-changes --protect-args --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r)
 if [[ "${HOMEPAGE_DRY_RUN:-true}" == true ]]; then
     homepage_rsync_options+=(--dry-run)
     printf 'Previewing homepage uploads; no server files will change.\n'
@@ -76,8 +77,15 @@ fi
 # Assets arrive first; HTML is sent only after the asset transfer succeeds.
 # No --delete option is used, so older assets remain available.
 rsync "${homepage_rsync_options[@]}" -e "ssh -F '$homepage_ssh_dir/config'" \
-    -- site/css site/image "homepage-site:$HOMEPAGE_DIRECTORY/"
+    -- homepage/css homepage/image "homepage-site:$homepage_destination/"
 rsync "${homepage_rsync_options[@]}" -e "ssh -F '$homepage_ssh_dir/config'" \
-    -- site/index.html "homepage-site:$HOMEPAGE_DIRECTORY/"
+    -- homepage/index.htm "homepage-site:$homepage_destination/"
+
+homepage_routing_options=()
+if [[ "${HOMEPAGE_DRY_RUN:-true}" == true ]]; then
+    homepage_routing_options+=(--check)
+fi
+ssh -F "$homepage_ssh_dir/config" homepage-site \
+    python3 - "$HOMEPAGE_DIRECTORY" "${homepage_routing_options[@]}" < scripts/configure-site-routing.py
 
 printf 'Homepage upload finished (dry run: %s).\n' "${HOMEPAGE_DRY_RUN:-true}"

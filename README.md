@@ -17,27 +17,42 @@ Keep the bottom no-nonsense About me section linked from the top navigation. It 
 ## Folder structure
 
 ```text
-site/
-  index.html
+homepage/
+  index.htm
   css/
-    style.css
-    formkit.css
   image/
+apps/
+schemas/
 scripts/
   deploy-homepage.sh
+  configure-site-routing.py
+  deploy-projects.sh
   stamp-site.mjs
-  stamp-site.test.mjs
-.github/
-  workflows/
-    deploy-homepage.yml
-README.md
+.github/workflows/
 ```
 
-`site/` contains the public website. `scripts/` contains publishing commands. `.github/workflows/` tells GitHub when to run those commands. Repository and local setup files are kept outside `site/`.
+Edit `homepage/index.htm` for the landing page, `homepage/css/style.css` for its styling, and `homepage/css/formkit.css` for the Kit newsletter embed. The image and icon files are under `homepage/image/`.
 
-`site/css/formkit.css` holds the Kit newsletter embed's CSS, keeping the homepage HTML easy to edit. The form markup stays in `site/index.html`; homepage-specific newsletter colours and layout overrides remain in `site/css/style.css`. Load the Kit stylesheet after the main stylesheet to preserve the original cascade.
+The server layout is:
 
-The server serves a static `public_html/index.html` directly. The homepage no longer needs a PHP wrapper or the dated `02_24` folder.
+```text
+public_html/
+  .htaccess
+  homepage/
+    index.htm
+    css/
+    image/
+  projects/
+  wordpress/
+    blog/
+    musings/
+    personal/
+    spsdarj/
+```
+
+Apache's root `.htaccess` serves `homepage/index.htm` at `/` and maps `/css/` and `/image/` to the homepage's asset folders. `/blog/`, `/musings/`, `/personal/`, and `/spsdarj/` map to their installations in `wordpress/`. Visitors keep the existing public addresses. Projects use `/projects/` and their existing login.
+
+`scripts/configure-site-routing.py` maintains a marked block in the root `.htaccess` and preserves the hosting account's PHP directives. Each WordPress installation also has routing for its clean public address. WordPress files, uploads, settings, and databases are managed on the host.
 
 ## Working copy
 
@@ -46,79 +61,67 @@ git clone https://github.com/abhinav4848/abhinavkrcom-02-24.git abhinavkr-homepa
 cd abhinavkr-homepage
 ```
 
-Use the clean checkout for future edits. The original FTP-transferred Git metadata is not part of this repository's website files. Existing GitHub history is preserved.
+Use this checkout for future edits. The older `D:\abhinavkr.com\02_24` copy is replaced by `D:\abhinavkr.com\homepage`. Its previous contents are preserved in `D:\abhinavkr.com backups\homepage-before-reorganization-2026-12-01`.
 
 ## Preview locally
 
 ```sh
-python -m http.server --directory site 8000
+python -m http.server --directory homepage 8000
 ```
 
-Open <http://localhost:8000/>. The homepage is plain HTML, CSS, and browser JavaScript, so local preview needs no PHP or build step.
+Open <http://localhost:8000/index.htm>. This previews the static homepage and its assets. An Apache server using the root routing is needed to preview the combined homepage, projects, and WordPress URLs.
 
 ## Save changes to GitHub
 
 ```sh
 git status
 git diff
-git add site
+git add homepage
 git commit -m "Update homepage"
 git push origin main
 ```
 
-When changing the workflow, publishing script, or documentation, stage those named files too. Review changes before committing. Git manages history in the local `.git` directory; that directory is never published as website content.
+When changing a workflow, deployment script, or documentation, stage those named files too.
 
 ## Automatic publishing
 
-The **Publish homepage** GitHub Actions workflow runs when pushes to `main` change `site/`, the publishing script, or the workflow. It uses a temporary GitHub computer to connect to the hosting account over SSH and upload the homepage.
+The **Publish homepage** workflow runs for pushes to `main` that change `homepage/`, its publishing tools, or its workflow. It checks and stamps the update date, uploads assets before `index.htm`, and configures root routing.
 
-| Repository source | Hosting destination |
-| --- | --- |
-| `site/index.html` | `public_html/index.html` |
-| `site/css/` | `public_html/css/` |
-| `site/image/` | `public_html/image/` |
+| Repository source | Hosting destination | Public URL |
+| --- | --- | --- |
+| `homepage/index.htm` | `public_html/homepage/index.htm` | `/` |
+| `homepage/css/` | `public_html/homepage/css/` | `/css/` |
+| `homepage/image/` | `public_html/homepage/image/` | `/image/` |
+| `apps/` | `public_html/projects/` | `/projects/` |
 
-The contents of `site/` are published without adding a `/site/` prefix to the website address. Relative CSS, image, gallery, and visiting-card paths work at the domain root and under the hosting account's temporary URL prefix.
+The **Publish personal projects** workflow handles app changes. See `apps/README.md` for databases and app setup. Extra files on the host are retained by routine uploads. The homepage workflow updates its managed root routing block on each run.
 
-The script explicitly transfers only the three paths above, sending assets before HTML. It never copies repository metadata, credentials, scripts, or documentation. It does not delete older assets or neighbouring applications. WordPress and other folders in `public_html` remain outside this repository's deployment scope.
-
-The host-provided temporary address is:
-
-<http://sh00003.bigrock.tempwebhost.net/~sa1792ca/>
-
-Publishing does not change DNS. The current domain remains on its existing hosting until a separate migration is arranged. WordPress and other applications need their own migration before switching the whole domain.
+The temporary address is <http://sh00003.bigrock.tempwebhost.net/~sa1792ca/>. Internal routing supports its `/~sa1792ca/` prefix. Publishing and folder changes do not change public DNS.
 
 ## Automatic update date
 
-Before every publication, GitHub runs scripts/stamp-site.mjs. It writes the latest commit date affecting site/ into the footer's last-updated time element, using UK time (GMT or BST). This works for edits committed directly on GitHub, local pushes, and manual workflow runs.
-
-The date is written into the static HTML before uploading. It does not use PHP, a server process, or the visitor's current date. Documentation-only commits do not change the website update date. A CSS or image update does. The workflow fetches the full Git history so that manual re-publication also keeps the correct date.
-
-Run node --test scripts/stamp-site.test.mjs to check the timestamp behaviour. To preview the generated HTML without changing the source, use node scripts/stamp-site.mjs --output .deploy/stamped-preview.html.
+Before publication, `scripts/stamp-site.mjs` stamps `homepage/index.htm` with the latest commit date affecting `homepage/`, in UK time. Run `node --test scripts/stamp-site.test.mjs` to check this behavior. To generate a local preview, use `node scripts/stamp-site.mjs --output .deploy/stamped-preview.html`.
 
 ## Repository settings
 
 Under **Settings → Secrets and variables → Actions**:
 
-| Kind | Name | Purpose |
+| Kind | Name | Value or purpose |
 | --- | --- | --- |
-| Variable | `HOMEPAGE_SSH_HOST` | Verified hosting IP or hostname |
-| Variable | `HOMEPAGE_SSH_PORT` | Hosting SSH port |
-| Variable | `HOMEPAGE_SSH_USER` | Hosting account username |
-| Variable | `HOMEPAGE_DIRECTORY` | Absolute document root, ending in `/public_html` |
-| Variable | `HOMEPAGE_AUTO_DEPLOY` | `true` enables publishing on pushes; `false` pauses it |
+| Variable | `HOMEPAGE_SSH_HOST` | `66.116.209.33` |
+| Variable | `HOMEPAGE_SSH_PORT` | `22` |
+| Variable | `HOMEPAGE_SSH_USER` | `sa1792ca` |
+| Variable | `HOMEPAGE_DIRECTORY` | `/home1/sa1792ca/public_html` |
+| Variable | `HOMEPAGE_AUTO_DEPLOY` | `true` enables automatic publishing |
 | Secret | `HOMEPAGE_SSH_KEY` | Dedicated deployment private key |
-| Secret | `HOMEPAGE_KNOWN_HOSTS` | Pinned SSH host key for this server |
+| Secret | `HOMEPAGE_KNOWN_HOSTS` | Pinned SSH host identity |
 
-The public deployment key is authorized in cPanel. Its private half is stored in GitHub Actions Secrets and the ignored local `.deploy` folder. Keep an encrypted backup of the private key, public key, and `known_hosts` file outside this computer. Neither the key nor local setup tools belong in `site/` or Git history. The workflow checks the pinned server identity before connecting.
+`HOMEPAGE_DIRECTORY` identifies the web root. The homepage script appends `/homepage` and the projects script appends `/projects`. The local credentials are under the Git-ignored `.deploy/` folder. Keep a private backup of those files.
 
 ## Preview or publish manually
 
-Open **Actions → Publish homepage → Run workflow** on `main`.
+Open **Actions → Publish homepage → Run workflow** on `main`. Leave **dry_run** checked to preview transfers and routing changes. Uncheck it to publish.
 
-- Leave **dry_run** checked to list proposed transfers without changing the server.
-- Uncheck **dry_run** to publish the current revision.
+Setting `HOMEPAGE_AUTO_DEPLOY` to `false` pauses automatic publishing. Manual homepage runs remain available. The projects workflow requires this setting to be `true` for its manual runs too.
 
-The destination must already exist. To pause automatic publishing, set `HOMEPAGE_AUTO_DEPLOY` to `false`; manual runs remain available.
-
-The former root PHP wrapper and `02_24` website are archived in a private `homepage-backups` directory under the hosting account's home folder, outside `public_html`. Routine publishing does not move or delete these backups.
+One-time reorganization backups are stored privately under the hosting account's `homepage-backups/` folder. Routine publishing preserves them.
