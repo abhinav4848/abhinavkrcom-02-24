@@ -10,7 +10,7 @@ From a new checkout, run:
 python scripts/init-project-databases.py
 ```
 
-The script creates all ten empty SQLite databases from the checked-in `schemas/` files and adds missing local `.env` settings. Run it again if needed. Existing records and settings are retained. To use a different data folder, pass `--data-dir /path/to/private-data` and set `LEGACY_PROJECT_DATA` to that directory for PHP.
+The script creates all eleven empty SQLite databases from the checked-in `schemas/` files and adds missing local `.env` settings. Run it again if needed. Existing records and settings are retained. To use a different data folder, pass `--data-dir /path/to/private-data` and set `LEGACY_PROJECT_DATA` to that directory for PHP.
 
 From the repository in PowerShell, use the downloaded local PHP runtime if present:
 
@@ -24,7 +24,7 @@ With PHP already installed and those extensions enabled, run:
 php -S 127.0.0.1:8001 -t apps scripts/preview-legacy-apps.php
 ```
 
-Open <http://127.0.0.1:8001/fuel/> to start. Other routes include `/search/`, `/lexicon/`, `/edfed/`, `/patients/`, `/patients-legacy/`, `/media/`, `/twitter/`, `/diary/`, `/learning/210-mini-signup.php`, and `/learning-names/`.
+Open <http://127.0.0.1:8001/fuel/> to start. Other routes include `/search/`, `/bookmarks/`, `/lexicon/`, `/edfed/`, `/patients/`, `/patients-legacy/`, `/media/`, `/twitter/`, `/diary/`, `/learning/210-mini-signup.php`, and `/learning-names/`.
 
 SCA Flashcards is available at `/sca-flashcards/` through this router. You can also open `apps/sca-flashcards/index.html` directly from disk.
 
@@ -34,7 +34,7 @@ Keep these previews on loopback. The original projects include old authenticatio
 
 Copy the project's `.env.example` to `private-data/config/<database-name>/.env` if setting up another checkout. Set `DB_DATABASE` to an absolute path or a path relative to that `.env` file. On a server, use a private directory outside its document root and set the PHP process environment variable `LEGACY_PROJECT_DATA` to that directory. Both patient versions use `config/patients/.env`. The learning pages and names example share `config/learning/.env`.
 
-`private-data/databases/` holds ten one-file SQLite databases. The databases and live configuration are ignored by Git. Lexicon and Media attachments use the applications' existing ignored `files/` and `storage/` paths. Back up attachments separately from their databases. Saturnalia has a database and sample configuration only. Its PHP source was absent from the reviewed folders.
+`private-data/databases/` holds eleven one-file SQLite databases. The databases and live configuration are ignored by Git. Lexicon and Media attachments use the applications' existing ignored `files/` and `storage/` paths. Back up attachments separately from their databases. Saturnalia has a database and sample configuration only. Its PHP source was absent from the reviewed folders.
 
 EDFED's optional administrator override uses `ADMIN_OVERRIDE` in its private `.env` and defaults to disabled. Diary and Twitter keep support for their old password hashes. New signups use PHP's password hashing API.
 
@@ -57,3 +57,7 @@ The homepage and Projects list link to `/projects/sca-flashcards/` on the host. 
 Saved cards and theme preferences use browser storage and are specific to the browser and device. The app's bundled card content is shared through deployment. Its build tools, OCR source, and Windows launcher stay in GitHub and the local checkout. The deployment copies the runtime page and assets.
 
 For search synonyms, edit `apps/sca-flashcards/tools/config.json`. The maintenance and rebuild instructions are in `apps/sca-flashcards/tools/README.txt`. Rebuilding the full index requires the original card folders described there. The supplied index works with the bundled images.
+
+## Bookmarks
+
+The bookmark directory is at `/projects/bookmarks/` and uses the existing Projects login. Search matches website titles, notes, and categories. **Export Bookmarks** downloads a JSON copy. Its private `bookmarks.sqlite` database and `.env` follow the same installation, backup, and deployment rules as the other PHP apps. See `bookmarks/README.md` for restoration details.

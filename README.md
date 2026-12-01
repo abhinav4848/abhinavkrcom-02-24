@@ -96,6 +96,10 @@ The **Publish homepage** workflow runs for pushes to `main` that change `homepag
 
 The **Publish personal projects** workflow handles app changes. See `apps/README.md` for databases and app setup. Extra files on the host are retained by routine uploads. The homepage workflow updates its managed root routing block on each run.
 
+The Bookmarks app lives in `apps/bookmarks/` and publishes at `/projects/bookmarks/`. Its existing bookmarks are stored privately in `bookmarks.sqlite`, with configuration in `config/bookmarks/.env` inside the data directory. New installs create an empty database automatically from `schemas/bookmarks.sql`. GitHub contains the source and schema; database backups stay private.
+
+The matching local copy is `D:\abhinavkr.com\projects\bookmarks`, with data under `D:\abhinavkr.com\private-data`. The original standalone `D:\abhinavkr.com\sites` files are preserved in `D:\abhinavkr.com backups\sites-before-project-integration-2026-12-01`. Make ongoing source changes in this repository.
+
 The temporary address is <http://sh00003.bigrock.tempwebhost.net/~sa1792ca/>. Internal routing supports its `/~sa1792ca/` prefix. Publishing and folder changes do not change public DNS.
 
 ## Automatic update date
