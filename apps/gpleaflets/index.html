@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>NHS &amp; PCDS Search</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="app/style.css">
+  </head>
+  <body>
+
+    <div id="sidebar">
+      <h2>Conditions <a href="?s=1">NHS</a> <a href="?s=2">PCDS</a></h2>
+      <a href="../">All projects</a>
+      <div class="search-wrapper">
+        <input type="search" id="search" aria-label="Filter conditions" placeholder="Filter conditions…" />
+        <button id="clearSearch" aria-label="Clear search">✕</button>
+      </div>
+
+      <p id="status" role="status">Loading conditions…</p>
+      <ul id="links"></ul>
+
+      <div id="notice">
+        <button id="copyUrl">Copy page link</button>
+        <a id="openPage" href="" target="_blank" rel="noopener noreferrer" hidden>Open selected page in a new tab</a>
+      </div>
+    </div>
+
+    <button id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+
+    <div id="content">
+      <p id="viewerHint">Choose a condition from the list. If a page does not appear below, use “Open selected page in a new tab”.</p>
+      <iframe id="viewer" title="Selected condition" src="about:blank"></iframe>
+    </div>
+
+    <script src="app/script.js"></script>
+  </body>
+</html>

@@ -22,7 +22,7 @@ if ($parts === [''] || $parts === ['index.html']) {
 
 $app = $parts[0];
 if (!in_array($app, ['fuel', 'search', 'bookmarks', 'lexicon', 'edfed', 'patients', 'patients-legacy',
-                    'media', 'twitter', 'diary', 'learning', 'learning-names', 'sca-flashcards'], true)) {
+                    'media', 'twitter', 'diary', 'learning', 'learning-names', 'sca-flashcards', 'gpleaflets'], true)) {
     http_response_code(404);
     exit;
 }

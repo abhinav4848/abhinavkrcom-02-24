@@ -11,6 +11,7 @@ on:
       - scripts/test_configure_site_routing.py
       - scripts/stamp-site.mjs
       - scripts/stamp-site.test.mjs
+      - scripts/verify-projects.cjs
       - .github/workflows/deploy-homepage.yml
   workflow_dispatch:
     inputs:
@@ -40,6 +41,8 @@ jobs:
           fetch-depth: 0
       - name: Check website update timestamps
         run: node --test scripts/stamp-site.test.mjs
+      - name: Check homepage project destinations
+        run: node scripts/verify-projects.cjs
       - name: Check root routing preserves hosting settings
         run: python3 -m unittest discover -s scripts -p test_configure_site_routing.py
       - name: Stamp the website update time

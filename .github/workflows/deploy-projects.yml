@@ -8,6 +8,7 @@ on:
       - schemas/**
       - scripts/init-project-databases.py
       - scripts/deploy-projects.sh
+      - scripts/verify-projects.cjs
       - .github/workflows/deploy-projects.yml
   workflow_dispatch:
 
@@ -33,6 +34,8 @@ jobs:
           package-manager-cache: false
       - name: Verify SCA Flashcards and bundled images
         run: node apps/sca-flashcards/tools/verify.cjs
+      - name: Verify project links and GP Leaflets
+        run: node scripts/verify-projects.cjs
       - name: Verify fresh installation and PHP syntax
         run: |
           python3 scripts/init-project-databases.py --data-dir "$RUNNER_TEMP/project-install-check"

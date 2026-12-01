@@ -61,3 +61,7 @@ For search synonyms, edit `apps/sca-flashcards/tools/config.json`. The maintenan
 ## Bookmarks
 
 The bookmark directory is at `/projects/bookmarks/` and uses the existing Projects login. Search matches website titles, notes, and categories. **Export Bookmarks** downloads a JSON copy. Its private `bookmarks.sqlite` database and `.env` follow the same installation, backup, and deployment rules as the other PHP apps. See `bookmarks/README.md` for restoration details.
+
+## NHS & PCDS Search
+
+GP Leaflets is at `/projects/gpleaflets/` and uses the Projects login. It is a static app with bundled NHS and PCDS condition lists. Both lists, scripts, and styles publish through GitHub Actions. It needs no SQLite database or Node server. See `gpleaflets/README.md` for its source selector, viewer, and maintenance instructions.
