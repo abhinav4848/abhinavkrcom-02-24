@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pill Border Glow"
+  short_description: "Animate a softly tapered glow around a pill border"
+  default_prompt: "Use $pill-border-glow to add a smooth travelling highlight to a pill border."
