@@ -32,7 +32,7 @@ cd -- "$homepage_repo"
 homepage_destination="$HOMEPAGE_DIRECTORY/homepage"
 [[ -d public_html/homepage && ! -L public_html/homepage ]] || fail 'Missing regular homepage directory.'
 [[ -f public_html/homepage/index.htm && ! -L public_html/homepage/index.htm ]] || fail 'Missing regular public_html/homepage/index.htm file.'
-for homepage_assets in css image; do
+for homepage_assets in css image js; do
     [[ -d "public_html/homepage/$homepage_assets" && ! -L "public_html/homepage/$homepage_assets" ]] || fail "Missing regular homepage/$homepage_assets directory."
     [[ -z "$(find "public_html/homepage/$homepage_assets" -type l -print -quit)" ]] || fail 'Source assets must not contain symbolic links.'
 done
@@ -64,7 +64,7 @@ EOF
 
 # Verify the dedicated homepage destination.
 ssh -F "$homepage_ssh_dir/config" homepage-site \
-    "test -d '$HOMEPAGE_DIRECTORY' && test ! -L '$HOMEPAGE_DIRECTORY' && test -d '$homepage_destination' && test ! -L '$homepage_destination' && test ! -L '$homepage_destination/css' && test ! -L '$homepage_destination/image' && command -v rsync >/dev/null && command -v python3 >/dev/null"
+    "test -d '$HOMEPAGE_DIRECTORY' && test ! -L '$HOMEPAGE_DIRECTORY' && test -d '$homepage_destination' && test ! -L '$homepage_destination' && test ! -L '$homepage_destination/css' && test ! -L '$homepage_destination/image' && test ! -L '$homepage_destination/js' && command -v rsync >/dev/null && command -v python3 >/dev/null"
 
 homepage_rsync_options=(--recursive --perms --links --times --compress --checksum --safe-links --delay-updates --itemize-changes --protect-args --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r)
 if [[ "${HOMEPAGE_DRY_RUN:-true}" == true ]]; then
@@ -77,7 +77,7 @@ fi
 # Assets arrive first; HTML is sent only after the asset transfer succeeds.
 # No --delete option is used, so older assets remain available.
 rsync "${homepage_rsync_options[@]}" -e "ssh -F '$homepage_ssh_dir/config'" \
-    -- public_html/homepage/css public_html/homepage/image "homepage-site:$homepage_destination/"
+    -- public_html/homepage/css public_html/homepage/image public_html/homepage/js "homepage-site:$homepage_destination/"
 rsync "${homepage_rsync_options[@]}" -e "ssh -F '$homepage_ssh_dir/config'" \
     -- public_html/homepage/index.htm "homepage-site:$homepage_destination/"
 

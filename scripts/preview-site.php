@@ -22,7 +22,7 @@ if ($parts === [''] || in_array($url, ['/index.html', '/index.htm', '/index.php'
     return true;
 }
 
-if (in_array($parts[0], ['css', 'image'], true)) {
+if (in_array($parts[0], ['css', 'image', 'js'], true)) {
     $asset = realpath($root . '/homepage/' . implode('/', $parts));
     if (!$asset || !is_file($asset) || !str_starts_with($asset, $root . DIRECTORY_SEPARATOR . 'homepage' . DIRECTORY_SEPARATOR)) {
         http_response_code(404);
